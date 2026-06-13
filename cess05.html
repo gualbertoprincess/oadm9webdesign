@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera Account - Office Administration Promotion</title>
+    <style>
+        /* ==========================================
+           1. CONTAINER CORE CONFIGURATIONS
+           ========================================== */
+        body {
+             /* Rich, sophisticated deep warm taupe background canvas */
+            background: linear-gradient(135deg, #1c1816 0%, #292421 50%, #36302d 100%); 
+            /* Soft, texturized cream-taupe for layout text readability without high-contrast strain */
+            color: #f5f2f0; 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 40px 16px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 480px; /* Aligned interface layout wrapper */
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Closed Accordion Row Placeholder Style */
+        .accordion-closed {
+            background-color: #2f352e; /* Muted matte sage green backdrop */
+            border-radius: 12px;
+            padding: 20px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #424c40;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .accordion-closed:hover {
+            background-color: #384037;
+            border-color: #5c6b5a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(138, 114, 110, 0.15);
+        }
+
+        .title-side {
+            display: flex;
+            align-items: center;
+        }
+
+        .neon-strip {
+            width: 4px;
+            height: 18px;
+            background-color: #cda29a; /* Muted elegant dusty rose strip */
+            border-radius: 2px;
+            margin-right: 12px;
+            box-shadow: 0 0 8px rgba(205, 162, 154, 0.4);
+        }
+
+        .closed-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #d1cfcc; /* Soft taupe-tinted cream text */
+        }
+
+        .plus-icon {
+            color: #cda29a;
+            font-size: 24px;
+            font-weight: 300;
+        }
+
+        /* ==========================================
+           2. EXPANDED GALLERY PANEL BLOCK
+           ========================================== */
+        .expanded-panel {
+            background: linear-gradient(145deg, #24201e 0%, #1a1715 100%); /* Deep satin warm taupe shell */
+            border-radius: 16px;
+            padding: 24px 16px;
+            box-sizing: border-box;
+            border: 1px solid #3d3531; 
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .panel-header-badge {
+            background-color: #3b3330; /* Medium warm taupe badge fill */
+            color: #cda29a; /* Elegant dusty rose badge text */
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            border: 1px solid #4f4440;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .panel-subtitle {
+            color: #9c928d; /* Soft taupe subheader */
+            font-size: 12px;
+            margin: 0 0 20px 0;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #2f2825; /* Fine underlying separator line */
+        }
+
+        /* ==========================================
+           3. GALLERY GRID HOUSING
+           ========================================== */
+        .gallery-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px; /* Linear stacking layout flowing down inside the panel view */
+        }
+
+        .gallery-card-item {
+            background-color: #211d1b; /* Inner content card container shade */
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #2e2825;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .gallery-card-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(66, 76, 64, 0.3); /* Glows organic sage green on hover */
+            border-color: #424c40;
+        }
+
+        /* Responsive image bounding wrapper framework */
+        .image-frame {
+            width: 100%; /* Fixed from broken container overflow */
+            height: 160px; /* Adjusted framework height for clean layout presentation */
+            background-color: #293028; /* Deep sage canvas backplane backdrop */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Crops sample photos smoothly without distorting proportions */
+            transition: transform 0.3s ease;
+            opacity: 0.85;
+        }
+        
+        .gallery-card-item:hover .image-frame img {
+            transform: scale(1.03);
+            opacity: 1;
+        }
+
+        /* Mock Placeholder Symbol when image path links are empty */
+        .image-placeholder-icon {
+            font-size: 32px;
+            color: #5c6b5a; /* Sage accent icon tone */
+            position: absolute;
+            z-index: 1;
+        }
+
+        /* Descriptive Text Box Bottom Elements */
+        .caption-container {
+            padding: 14px 16px;
+        }
+
+        .caption-category {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #bfa39e; /* Accent dusty rose indicator */
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .caption-text {
+            font-size: 13px;
+            color: #c7beba; /* Balanced readable text copy */
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* ==========================================
+           4. FULL-SCREEN POPUP MODAL STYLES
+           ========================================== */
+        .lightbox-modal {
+            display: none; /* Hidden until clicked */
+            position: fixed;
+            z-index: 9999; /* Forces popup to stay over everything else */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(26, 23, 21, 0.95); /* Organic deep warm taupe veil tint */
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+
+        .lightbox-modal img {
+            max-width: 90%;
+            max-height: 80vh;
+            object-fit: contain; /* Displays the 100% full, uncropped photo */
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid #4a413d; /* Elegant warm taupe framing boundary */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Placeholder Row 1: Home -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Home</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- Placeholder Row 2: Personal info -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Personal info</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- ACTIVE EXPANDED VIEW -->
+        <div class="expanded-panel">
+            
+            <!-- AESTHETIC DESIGN CHANGE: Styled Header Box Frame -->
+            <div class="panel-header-box">
+                <div class="panel-header-badge">
+                    <span style="font-size:14px;">📊</span> Office Administration
+                </div>
+                <p class="panel-subtitle">Course overview, core topics, structural importance, and career directions</p>
+            </div>
+
+            <!-- 1. Your Course Block -->
+            <div class="promo-section-block">
+                <h3 class="promo-title">Your Course</h3>
+                <p class="promo-desc"><strong>Bachelor of Science in Office Administration (BSOA)</strong></p>
+                <p class="promo-desc" style="margin-top: 6px; font-size: 12px; color: #b08d9b; line-height: 1.5;">A specialized program designed to equip corporate students with technical competencies in workplace management, electronic communications, and administrative framework architectures.</p>
+            </div>
+
+            <!-- 2. Office Administration Topics Block -->
+            <div class="promo-section-block">
+                <h3 class="promo-title">Office Administration Topics</h3>
+                <p class="promo-desc">Key modules and structural systems explored inside this program layout:</p>
+                <ul class="promo-list">
+                    <li><strong>Advanced Office Management:</strong> Administrative procedures, operations optimization, and workspace logistics.</li>
+                    <li><strong>Records and Database Management:</strong> Lifecycle systems for physical and electronic organizational database files.</li>
+                    <li><strong>Corporate Communications:</strong> Executive technical report mapping and workplace interpersonal relation parameters.</li>
+                    <li><strong>Business Software Applications:</strong> Advanced proficiency setups across administrative productivity tools.</li>
+                </ul>
+            </div>
+
+            <!-- 3. Importance of Office Administration Block -->
+            <div class="promo-section-block">
+                <h3 class="promo-title">Importance of Office Administration</h3>
+                <p class="promo-desc">Office administrators serve as the central nervous system of modern organizational architectures. They ensure operational continuity, streamline resource parameters, protect compliance frameworks, and link management strategies directly to execution vectors.</p>
+            </div>
+
+            <!-- 4. Career Opportunities Related to the Course Block (Final Item) -->
+            <div class="promo-section-block no-border">
+                <h3 class="promo-title">Career Opportunities</h3>
+                <p class="promo-desc">Graduates are uniquely qualified to deploy straight into competitive business environments across diverse functions:</p>
+                <ul class="promo-list">
+                    <li>Administrative Service Manager</li>
+                    <li>Executive Assistant / Corporate Secretary</li>
+                    <li>Office Operations Coordinator</li>
+                </ul> 
+            </div> 
+        </div> 
+    </div> 
+
+</body>
+</html>

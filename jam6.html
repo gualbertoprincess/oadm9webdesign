@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera Account - Photo Gallery</title>
+    <style>
+        /* ==========================================
+           1. CONTAINER CORE CONFIGURATIONS
+           ========================================== */
+        body {
+            /* Sleek, luxury midnight dark blue background */
+            background-color: #040814; 
+            /* Fixed broken comment block syntax - Soft off-white to prevent eye strain */
+            color: #f3f4f6; 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 40px 16px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 480px; /* Aligned interface layout wrapper */
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Closed Accordion Row Placeholder Style */
+        .accordion-closed {
+            background-color: #0b132b; /* Deep oceanic blue canvas backdrop */
+            border-radius: 8px;
+            padding: 20px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #1c2541;
+            cursor: pointer;
+        }
+
+        .title-side {
+            display: flex;
+            align-items: center;
+        }
+
+        .neon-strip {
+            width: 4px;
+            height: 18px;
+            background-color: #00b4d8; /* Energetic Neon Light Blue Strip */
+            border-radius: 2px;
+            margin-right: 12px;
+            box-shadow: 0 0 10px rgba(0, 180, 216, 0.6);
+        }
+
+        .closed-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #90e0ef; /* Icy light blue text selection */
+        }
+
+        .plus-icon {
+            color: #00b4d8;
+            font-size: 24px;
+            font-weight: 300;
+        }
+
+        /* ==========================================
+           2. EXPANDED GALLERY PANEL BLOCK
+           ========================================== */
+        .expanded-panel {
+            background-color: #0b132b; /* Matching premium deep-sea blue shell */
+            border-radius: 8px;
+            padding: 20px 16px 24px 16px;
+            box-sizing: border-box;
+            border: 1px solid #1c2541;
+        }
+
+        .panel-header-badge {
+            background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%); /* Vivid light-to-mid blue gradient */
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.25);
+        }
+
+        .panel-subtitle {
+            color: #5c677d; /* Soft dark-pastel blue subtext */
+            font-size: 12px;
+            margin: 0 0 20px 0;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #1c2541; /* Fine underlying separator line */
+        }
+
+        /* ==========================================
+           3. OPERA MESH GALLERY GRID HOUSING
+           ========================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Clean framework setup for card distribution */
+            gap: 16px; /* Linear stacking layout flowing down inside the panel view */
+        }
+
+        .gallery-card-item {
+            background-color: #1c2541; /* Deep navy inner content card container shade */
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #2e3b5e;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .gallery-card-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 180, 216, 0.2);
+            border-color: #00b4d8;
+        }
+
+        /* Responsive image bounding wrapper framework */
+        .image-frame {
+            width: 100%;
+            height: 180px;
+            background-color: #0b132b; /* Dark canvas backplane backdrop */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Crops sample photos smoothly without distorting proportions */
+        }
+
+        /* Mock Placeholder Symbol when image path links are empty */
+        .image-placeholder-icon {
+            font-size: 28px;
+            color: #0077b6; /* Light cyan icon accent */
+            position: absolute;
+        }
+
+        /* Descriptive Text Box Bottom Elements */
+        .caption-container {
+            padding: 14px 16px;
+        }
+
+        .caption-category {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #00b4d8; /* Light blue accent indicator */
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .caption-text {
+            font-size: 13px;
+            color: #caf0f8; /* Crisp, high-readability icy description copy */
+            line-height: 1.4;
+            margin: 0;
+        }
+        </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Top Placeholder Row: Home -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Home</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- Top Placeholder Row: Personal Info -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Personal info</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- ACTIVE VIEW: Expanded Branded Photo Gallery Section -->
+        <div class="expanded-panel">
+            <div class="panel-header-badge">
+                <span style="font-size:12px;">🖼️</span> Photo Gallery
+            </div>
+            <p class="panel-subtitle">Archived visual media, certificates, and school records</p>
+
+            <div class="gallery-grid">
+                
+                
+                <div class="gallery-card-item">
+                    <div class="image-frame" onclick="openLightbox(this)">
+                        <span class="image-placeholder-icon"></span>
+                        <!-- Replace 'src' value with your file path parameters (e.g. school.jpg) -->
+                        <img src="jamm07.jpg" alt="Quick escape" class="clickable-preview-img" onclick="viewFullImage(this)">
+                    </div>
+                    <div class="caption-container">
+                        <span class="caption-category">Quick escape</span>
+                        <p class="caption-text"></p>
+                    </div>
+                </div>
+
+                
+                <div class="gallery-card-item">
+                    <div class="image-frame" onclick="openLightbox(this)">
+                        <span class="image-placeholder-icon"></span>
+                        <img src="jamm06.jpg" alt="PagpasUdayAg" class="clickable-preview-img" onclick="viewFullImage(this)">
+                    </div>
+                    <div class="caption-container">
+                        <span class="caption-category">PagpasUdayAg</span>
+                        <p class="caption-text"></p>
+                    </div>
+                </div>
+
+        
+                <div class="gallery-card-item">
+                    <div class="image-frame" onclick="openLightbox(this)">
+                        <span class="image-placeholder-icon"></span>
+                        <img src="jamm05.jpg" alt="Quadro Quanto" class="clickable-preview-img" onclick="viewFullImage(this)">
+                    </div>
+                    <div class="caption-container">
+                        <span class="caption-category">Quadro Quanto</span>
+                        <p class="caption-text"></p>
+                    </div>
+                </div>
+
+                
+                <div class="gallery-card-item">
+                    <div class="image-frame">
+                        <span class="image-placeholder-icon"></span>
+                        <img src="jamm02.jpg" alt="Surround yourself with people who leads you closer to God" class="clickable-preview-img" onclick="viewFullImage(this)">
+                    </div>
+                    <div class="caption-container">
+                        <span class="caption-category">Surround yourself with people who leads you closer to God</span>
+                        <p class="caption-text"></p>
+                    </div>
+                </div>
+
+            
+                <div class="gallery-card-item">
+                    <div class="image-frame" onclick="openLightbox(this)">
+                        <span class="image-placeholder-icon"></span>
+                        <img src="jamm04.jpg" alt="Sun kissed Tan" class="clickable-preview-img" onclick="viewFullImage(this)">
+                    </div>
+                    <div class="caption-container">
+                        <span class="caption-category">Sun kissed Tan</span>
+                        <p class="caption-text"></p>
+                    </div>
+                </div>
+
+                
+                <div class="gallery-card-item">
+                    <div class="image-frame" onclick="openLightbox(this)">
+                        <span class="image-placeholder-icon"></span>
+                        <img src="jamm01.jpg" alt="My ride or die girlies" class="clickable-preview-img" onclick="viewFullImage(this)">
+                    </div>
+                    <div class="caption-container">
+                        <span class="caption-category">My ride or die girlies</span>
+                        <p class="caption-text"></p>
+                    </div>
+                </div>
+
+Beautiful Free Images & Pictures | Unsplash
+unsplash.co

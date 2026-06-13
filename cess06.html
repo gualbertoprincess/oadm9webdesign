@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera Account - Photo Gallery</title>
+    <style>
+        /* ==========================================
+           1. CONTAINER CORE CONFIGURATIONS
+           ========================================== */
+        body {
+            /* Warm, luxury cream white background canvas */
+            background-color: #fdfbf7; 
+            /* Soft deep slate-espresso to prevent layout eye strain */
+            color: #3d3538; 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 40px 16px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 480px; /* Aligned interface layout wrapper */
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Closed Accordion Row Placeholder Style */
+        .accordion-closed {
+            background-color: #f0f7fd; /* Soft serene baby blue backdrop */
+            border-radius: 12px;
+            padding: 20px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #d4e7f7;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .accordion-closed:hover {
+            background-color: #e5f1fb;
+            border-color: #b9daf2;
+        }
+
+        .title-side {
+            display: flex;
+            align-items: center;
+        }
+
+        .neon-strip {
+            width: 4px;
+            height: 18px;
+            background-color: #ffb7c5; /* Soft pastel blush pink strip */
+            border-radius: 2px;
+            margin-right: 12px;
+            box-shadow: 0 0 8px rgba(255, 183, 197, 0.5);
+        }
+
+        .closed-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #61728a; /* Soft desaturated baby blue text */
+        }
+
+        .plus-icon {
+            color: #ffb7c5;
+            font-size: 24px;
+            font-weight: 300;
+        }
+
+        /* ==========================================
+           2. EXPANDED GALLERY PANEL BLOCK
+           ========================================== */
+        .expanded-panel {
+            background-color: #ffffff; /* Solid white shell */
+            border-radius: 16px;
+            padding: 24px 16px;
+            box-sizing: border-box;
+            border: 1px solid #f2ece4; /* Delicate cream divider tint */
+            box-shadow: 0 8px 30px rgba(255, 182, 193, 0.15); /* Soft pinkish cloud shadow */
+        }
+
+        .panel-header-badge {
+            background-color: #fff0f2; /* Light blush pink pill badge fill */
+            color: #fa8e9f; /* Mid-tone accent pink text */
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            border: 1px solid #ffe3e7;
+        }
+
+        .panel-subtitle {
+            color: #8c8285;
+            font-size: 12px;
+            margin: 0 0 20px 0;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #fff0f2; /* Fine underlying separator line */
+        }
+
+        /* ==========================================
+           3. GALLERY GRID HOUSING
+           ========================================== */
+        .gallery-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px; /* Linear stacking layout flowing down inside the panel view */
+        }
+
+        .gallery-card-item {
+            background-color: #fffdfa; /* Cream-tinted inner content card container */
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #f5eee6;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        /* Corrected broken 'O' characters inside your shadows */
+        .gallery-card-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(185, 218, 242, 0.35); /* Glows soft baby blue on hover */
+        }
+
+        /* Responsive image bounding wrapper framework */
+        .image-frame {
+            width: 100%; /* Fixed from broken 150% box layout overflow */
+            height: 160px; /* Adjusted framework height for clean mobile presentation */
+            background-color: #f0f7fd; /* Baby blue backplane backdrop canvas */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Crops sample photos smoothly without distorting proportions */
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-card-item:hover .image-frame img {
+            transform: scale(1.04);
+        }
+
+        /* Mock Placeholder Symbol when image path links are empty */
+        .image-placeholder-icon {
+            font-size: 32px;
+            color: #b9daf2; /* Pastel baby blue */
+            position: absolute;
+            z-index: 1;
+        }
+
+        /* Descriptive Text Box Bottom Elements */
+        .caption-container {
+            padding: 14px 16px;
+        }
+
+        .caption-category {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #fa8e9f; /* Accent blush pink indicator */
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .caption-text {
+            font-size: 13px;
+            color: #5c5255;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* ==========================================
+           4. FULL-SCREEN POPUP MODAL STYLES
+           ========================================== */
+        .lightbox-modal {
+            display: none; /* Hidden until clicked */
+            position: fixed;
+            z-index: 9999; /* Forces popup to stay over everything else */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(61, 53, 56, 0.6); /* Soft, blurred dusky espresso tint veil */
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+
+        .lightbox-modal img {
+            max-width: 90%;
+            max-height: 80vh;
+            object-fit: contain; /* Displays the 100% full, uncropped photo */
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            border: 4px solid #ffffff; /* Elegant cream-white structural frame */
+        }
+
+        </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Top Placeholder Row: Home -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Home</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- Top Placeholder Row: Personal Info -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Personal info</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- ACTIVE VIEW: Expanded Branded Photo Gallery Section -->
+        <div class="expanded-panel">
+            <div class="panel-header-badge">
+                <span style="font-size:12px;">🖼️</span> Photo Gallery
+            </div>
+            <p class="panel-subtitle">Archived visual media, certificates, my what's ganap in my life and school records</p>
+
+            <div class="gallery-grid">
+                
+            
+                <div class="gallery-card-item">
+                    <div class="image-frame" onclick="openLightbox(this)">
+                        <span class="image-placeholder-icon"></span>
+                        <!-- Replace 'src' value with your file path parameters (e.g. school.jpg) -->
+                        <img src="me.png" alt="School Activities" class="clickable-preview-img" onclick="viewFullImage(this)">
+}
+
+                    </div>
+                    <div class="caption-container">
+                        <span class="caption-category">Energy Sync</span>
+                        <p class="caption-text">Main character energy only.Keeping the mindset sharp, the style tailored, and the focus locked in on what is next</p>
+                    </div>
+                </div>
+
+
+                <div class="gallery-card-item">
+                    <div class="image-frame" onclick="openLightbox(this)">
+                        <span class="image-placeholder-icon"></span>
+                        <img src="pzxcess31.jpg" alt="Sunset" class="clickable-preview-img" onclick="viewFullImage(this)">>
+                    </div>
+                    <div class="caption-container">
+                        <span class="caption-category">The sunset is beautiful, isn't it?</span>
+                        <p class="caption-text">Even the skies know how to let go beautifully.</p>
+                    </div>
+                </div>
+
+                
+                <div class="gallery-card-item">
+                    <div class="image-frame" onclick="openLightbox(this)">
+                        <span class="image-placeholder-icon"></span>
+                        <img src="pzxcess33.jpg" alt="Friends" class="clickable-preview-img" onclick="viewFullImage(this)">>
+                    </div>
+                    <div class="caption-container">
+                        <span class="caption-category">Powerpuffgirls^^</span>
+                        <p class="caption-text">May god protect our frienship, until we succeed in life and live the life we planned.</p>
+                    </div>
+                </div>
+
+                <!-- Image Card 4:  -->
+                <div class="gallery-card-item">
+                    <div class="image-frame"onclick="openLightbox(this)">
+                        <span class="image-placeholder-icon"></span>
+                        <img src="pzxcess30.jpg" alt="My Love of My Life" class="clickable-preview-img" onclick="viewFullImage(this)">>
+                    </div>
+                    <div class="caption-container">
+                        <span class="caption-category">My Love of My Life <33 </span>
+                        <p class="caption-text">And maybe the love of my life is actually KIM TAEHYUNG.</p>
+                    </div>
+                </div>
+
+            
+                <div class="gallery-card-item">
+                    <div class="image-frame"onclick="openLightbox(this)">
+                        <span class="image-placeholder-icon"></span>
+                        <img src="pzxcess32.jpg" alt="First Day of Class" class="clickable-preview-img" onclick="viewFullImage(this)">>
+                    </div>
+                    <div class="caption-container">
+                        <span class="caption-category">College Life</span>
+                        <p class="caption-text">Accept failure as part of the process.</p>
+                    </div>
+                </div>
+
+                
+                <div class="gallery-card-item">
+                    <div class="image-frame" onclick="openLightbox(this)">
+                        <span class="image-placeholder-icon"></span>
+                        <img src="pageant.png.png" alt="Project Mockups" class="clickable-preview-img" onclick="viewFullImage(this)">>
+                    </div>
+
+                    <div class="caption-container">
+                        <span class="caption-category">Stage Spotlight</span>
+                        <p class="caption-text">Embracing the spotlight, building absolute slef-confidence, and mastering grace under pressure through local advocacy and stage performance milestones.</p>
+                    </div>
+                </div>
+                <!-- The Full-Screen Popup Structure Box -->
+    <div id="galleryPopup" class="lightbox-modal" onclick="closelightbox()">
+        <img id="popupImage" src="" alt="Full Scale Media View">
+    </div>
+
+    <!-- The Logic Script -->
+    <script>
+        function viewFullImage(imgElement) {
+    if (imgElement && imgElement.src) {
+        // Opens the clicked image's source link directly in a clean browser tab
+        window.open(imgElement.src, '_blank');
+    }
+}
+
+        function openLightbox(frameElement) {
+            // Find the image file path nested inside the clicked card frame
+            const targetImgSrc = frameElement.querySelector('img').src;
+            
+            // Grab popup elements
+            const popupContainer = document.getElementById('galleryPopup');
+            const popupImgDisplay = document.getElementById('popupImage');
+            
+            // Pass the source to popup frame and reveal it
+            popupImgDisplay.src = targetImgSrc;
+            popupContainer.style.display = 'flex';
+            
+            // Lock background page scroll while viewing photo
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            // Hide the popup container window layout instantly
+            document.getElementById('galleryPopup').style.display = 'none';
+            
+            // Re-enable normal website page scrolling
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+
+
+Beautiful Free Images & Pictures | Unsplash
+unsplash.co

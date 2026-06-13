@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera Welcome Header</title>
+    <style>
+        /* ==========================================
+           CORE STYLING DEFINITIONS (OPERA DARK THEME)
+           ========================================== */
+        body {
+           /* Warm, creamy oat milk white gradient background */
+            background: linear-gradient(135deg, #faf7f2 0%, #f4eee3 50%, #e9dfcc 100%);
+            /* Earthy matcha black for highly legible text without high-contrast strain */
+            color: #2c3528; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* Top Navigation Header Bar */
+        .opera-nav {
+            background-color: #f3ede2; /* Creamy oat milk header fill */
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            border-bottom: 1px solid rgba(74, 93, 66, 0.15); /* Soft matcha border */
+        }
+
+        .left-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Close / Cross Icon Button */
+        .close-btn {
+            background: none;
+            border: none;
+            color: #708a65; /* Pistachio green control icon */
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            transition: color 0.2s ease;
+        }
+        
+        .close-btn:hover {
+            color: #4a5d42; /* Darkens to pure matcha on hover */
+        }
+
+        /* Branded Opera Logo & Text Header */
+        .brand-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .opera-logo-circle {
+            width: 24px;
+            height: 24px;
+            /* Rich organic matcha green logo background */
+            background: linear-gradient(135deg, #708a65 0%, #4a5d42 100%);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        /* Creates the distinct Opera 'O' cutout inner ring shape matched to the nav bar */
+        .opera-logo-circle::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 6px;
+            width: 12px;
+            height: 18px;
+            background-color: #f3ede2; 
+            border-radius: 50%;
+        }
+
+        .brand-text {
+            font-size: 19px;
+            font-weight: 600;
+            color: #4a5d42; /* Matcha brand text */
+            letter-spacing: -0.3px;
+        }
+
+        /* Top Right Sign Out Pill Button */
+        .btn-signout-top {
+            background-color: #faf7f2;
+            color: #4a5d42;
+            border: 1px solid rgba(74, 93, 66, 0.3);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-signout-top:hover {
+            background: linear-gradient(135deg, #708a65 0%, #4a5d42 100%);
+            color: #ffffff;
+            border-color: #4a5d42;
+            box-shadow: 0 4px 12px rgba(74, 93, 66, 0.15);
+        }
+
+        /* Welcome Card Canvas Container */
+        .main-content {
+            padding: 24px 16px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .welcome-card {
+            background-color: #ffffff; /* Pure crisp cream-white sheet */
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(74, 93, 66, 0.12);
+            box-shadow: 0 12px 32px rgba(74, 93, 66, 0.04);
+        }
+
+        /* Creamy Matcha Green Gradient Pill Badge */
+        .home-badge {
+            background: linear-gradient(135deg, #708a65 0%, #4a5d42 100%);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(74, 93, 66, 0.15);
+        }
+
+        .badge-icon {
+            font-size: 14px;
+        }
+
+        /* Header Welcome Text */
+        .welcome-card h1 {
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin: 0 0 12px 0;
+            color: #2c3528;
+            letter-spacing: -0.2px;
+        }
+
+        /* Inner Content Descriptions Subtitle */
+        .welcome-card p {
+            color: #5c6e55; /* Soft pistachio-matcha copy text */
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <nav class="opera-nav">
+        <div class="left-controls">
+            <button class="close-btn">&times;</button>
+            <div class="brand-wrapper">
+                <div class="opera-logo-circle"></div>
+                <span class="brand-text">Opera</span>
+            </div>
+        </div>
+        <button class="btn-signout-top">Sign out</button>
+    </nav>
+
+    <!-- WELCOME DISPLAY CARD -->
+    <main class="main-content">
+        <div class="welcome-card">
+            <div class="home-badge">
+                <span class="badge-icon">👤</span> Home
+            </div>
+            <h1>Welcome Princess<br>Gualberto!</h1>
+            <p>Supercharge your browsing experience today. Sync your Opera Account data seamlessly, organize your daily workflows using custom Workspaces, and personalize your digital interface.</p>
+        </div>
+    </main>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera Popular Services</title>
+    <style>
+        /* ==========================================
+           1. ROOT THEME & LAYOUT SETUP
+           ========================================== */
+        body {
+            /* Deep midnight purple & dark obsidian-violet gradient background */
+            background: linear-gradient(135deg, #090312 0%, #120724 50%, #1f0b3a 100%);
+            color: #f7f2fe; /* Soft violet-tinted white for readable copy text */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            margin: 0;
+            padding: 40px 16px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            letter-spacing: -0.1px;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 460px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Aesthetic Frosted Glass / Neon Cyan Accordion */
+        .accordion-closed {
+            background: rgba(0, 242, 254, 0.02); /* Subtle neon cyan tint */
+            border: 1px solid rgba(0, 242, 254, 0.15);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .accordion-closed:hover {
+            border-color: rgba(0, 242, 254, 0.5);
+            background: rgba(0, 242, 254, 0.06);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .title-side {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Electric Magenta Neon Strip with Glow */
+        .neon-strip {
+            width: 4px;
+            height: 18px;
+            background: linear-gradient(180deg, #ff007f, #ca0066); /* Radiant Electric Magenta */
+            border-radius: 4px;
+            margin-right: 14px;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.6);
+        }
+
+        .closed-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: #00f2fe; /* Vivid Neon Cyan */
+            letter-spacing: 0.3px;
+        }
+
+        .plus-icon {
+            color: #00f2fe;
+            font-size: 22px;
+            font-weight: 300;
+            transition: transform 0.3s ease;
+        }
+
+        /* Rotates plus sign into a close cross when open */
+        .dashboard-wrapper.active .plus-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Hide expanded content by default for toggling */
+        .accordion-content-wrapper {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ==========================================
+           2. EXPANDED ACCOUNT MATRIX PANEL
+           ========================================== */
+        .expanded-panel {
+            background: linear-gradient(145deg, rgba(23, 9, 43, 0.9) 0%, rgba(13, 5, 26, 0.98) 100%);
+            border: 1px solid rgba(255, 0, 127, 0.25); /* Electric Magenta framing edge */
+            border-radius: 24px;
+            padding: 28px 24px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 
+                        inset 0 1px 1px rgba(255, 255, 255, 0.05);
+        }
+
+        /* Radiant Electric Magenta Gradient Pill Badge */
+        .panel-header-badge {
+            background: linear-gradient(135deg, #ff007f 0%, #ca0066 100%);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(255, 0, 127, 0.3);
+        }
+
+        .badge-info-icon {
+            font-size: 11px;
+            border: 1.5px solid #ffffff;
+            border-radius: 50%;
+            width: 14px;
+            height: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: serif;
+            font-weight: bold;
+        }
+
+        .panel-subtitle {
+            color: #bfa3e8; /* Soft, readable light purple copy */
+            font-size: 13px;
+            font-weight: 400;
+            margin: 0 0 24px 0;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 0, 127, 0.15);
+            opacity: 0.8;
+        }
+
+        /* Modernized Profile Image Row */
+        .profile-picture-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(0, 242, 254, 0.15);
+            width: 100%;
+        }
+
+        /* Neon Cyan Glow Ring for Profile Graphic */
+        .profile-avatar-placeholder {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00f2fe, #ff007f); /* Cyan to Magenta fusion */
+            padding: 2px; /* Creates clean framing ring spacing */
+            box-shadow: 0 0 16px rgba(0, 242, 254, 0.4);
+            flex-shrink: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-avatar-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        /* ==========================================
+           3. DATA RECORDS LAYOUT ROWS
+           ========================================== */
+        .info-row {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 242, 254, 0.12);
+        }
+
+        .info-row.no-border {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .data-text-side {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-width: 72%;
+        }
+
+        .data-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #00f2fe; /* Neon cyan data headers */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .data-value {
+            font-size: 14px;
+            color: #f7f2fe;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .welcome-quote {
+            font-style: italic;
+            color: #ffb3d9; /* Soft pink text glow */
+            border-left: 2px solid #ff007f;
+            padding-left: 10px;
+        }
+
+        /* Premium Luminescent Action Buttons */
+        .btn-outline {
+            background: transparent;
+            color: #00f2fe;
+            border: 1px solid rgba(0, 242, 254, 0.4);
+            padding: 8px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            min-width: 80px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: #00f2fe;
+            background: linear-gradient(135deg, #00f2fe 0%, #0077b6 100%);
+            color: #000000; /* High-contrast text swap on cyan button fill */
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.4);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="services-container">
+        <h2 class="section-title">Popular services</h2>
+        
+        <div class="services-stack">
+            
+            <!-- Card 1: Opera Cashback -->
+            <div class="service-card">
+                <div class="app-logo-box">
+                    <div class="logo-o-red"></div>
+                    <div class="logo-text-sub">Cashback</div>
+                </div>
+                <h3>Opera Cashback</h3>
+                <p>Get money back at your favorite shops with a seamless shopping experience</p>
+                <button class="btn-action">Join in</button>
+            </div>
+
+            <!-- Card 2: GX Games -->
+            <div class="service-card">
+                <div class="app-logo-box">
+                    <div class="logo-gx-text">GX</div>
+                    <div class="logo-text-games">GAMES</div>
+                </div>
+                <h3>GX Games</h3>
+                <p>Discover new games, compete for weekly prizes and share your experience with friends</p>
+                <button class="btn-action">Join in</button>
+            </div>
+
+            <!-- Card 3: Opera Sync -->
+            <div class="service-card">
+                <div class="app-logo-box">
+                    <div class="logo-o-red" style="width:14px; height:14px; border-width:2.5px;"></div>
+                    <div class="logo-text-sync">Opera <span style="color:#ffffff;">sync</span></div>
+                </div>
+                <h3>Opera Sync</h3>
+                <p>Synchronize your choice of browser data across multiple devices</p>
+                <button class="btn-action">Show me</button>
+            </div>
+
+        </div>
+    </div>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera All Services Layout</title>
+    <style>
+        /* ==========================================
+           1. PANEL CONTAINER BASE STYLING
+           ========================================== */
+        body {
+          /* Outer background fill - Deep, rich midnight espresso brown canvas */
+            background: linear-gradient(135deg, #150f0d 0%, #1e1512 50%, #2a1e1a 100%); 
+            /* Soft cream white text for readable contrast without high-intensity glare */
+            color: #f7f4ee; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .services-container {
+            width: 100%;
+            max-width: 480px; /* Scaled viewport wrapper boundary */
+            background-color: #1a1311; /* Deep espresso container panel block */
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid #332722; /* Fine dark roast structural outline */
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+            box-sizing: border-box;
+        }
+
+        .section-heading {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 24px 0;
+            color: #ebdcb9; /* Warm, rich cream accent heading */
+            letter-spacing: -0.2px;
+        }
+
+        /* ==========================================
+           2. APP DRAWER FLEX GRID SYSTEM
+           ========================================== */
+        .app-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 12px; /* Rows and columns separation spacing */
+        }
+
+        .app-item {
+            width: calc(33.33% - 8px); /* Forces perfect distribution across 3 items per row */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        /* App Icon Base Squircle Shape Layouts */
+        .icon-squircle {
+            width: 64px;
+            height: 64px;
+            background-color: #2b221f; /* Matte smoked taupe icon card shade */
+            border-radius: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #3d312d;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .app-item:hover .icon-squircle {
+            background-color: #3d312d; /* Lightens slightly on hover */
+            border-color: #ebdcb9; /* Beams a warm cream aura border on hover */
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(235, 220, 185, 0.1);
+        }
+
+        /* App Item Title Text Labels */
+        .app-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #d1c5bc; /* Muted smoked taupe-tinted text strings */
+            line-height: 1.3;
+            max-width: 84px;
+            transition: color 0.2s ease;
+        }
+
+        .app-item:hover .app-label {
+            color: #ebdcb9; /* Glows clean cream on item hover */
+        }
+
+        /* ==========================================
+           3. CSS ICON MARKUP SCHEMATICS
+           ========================================== */
+        .logo-ring {
+            width: 22px;
+            height: 22px;
+            border: 3.5px solid #ebdcb9; /* Warm Cream Brand Ring */
+            border-radius: 50%;
+            box-sizing: border-box;
+        }
+
+        .sub-text-addons {
+            font-size: 6px;
+            color: #ebdcb9; /* Cream subtitle label */
+            font-weight: 700;
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .forum-icon-shape {
+            font-size: 22px;
+            color: #ebdcb9;
+            line-height: 1;
+        }
+
+        .gamemaker-diamond {
+            width: 20px;
+            height: 20px;
+            background-color: #ebdcb9; /* Cream diamond */
+            transform: rotate(45deg);
+            position: relative;
+        }
+        
+        /* Cuts out the inner shape for GameMaker logo */
+        .gamemaker-diamond::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 10px;
+            height: 10px;
+            background-color: #2b221f; /* Matches the squircle base color */
+            transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .app-item:hover .gamemaker-diamond::after {
+            background-color: #3d312d; /* Updates background cutout layer to match hover background */
+        }
+
+        .logo-ring-thick {
+            width: 26px;
+            height: 26px;
+            border: 5px solid #ebdcb9;
+            border-radius: 50%;
+            box-sizing: border-box;
+        }
+
+        .logo-gx-double {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #ebdcb9;
+            border-radius: 50%;
+            box-sizing: border-box;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-gx-double::after {
+            content: '';
+            width: 14px;
+            height: 14px;
+            border: 1.5px solid #ebdcb9;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="services-container">
+        <h2 class="section-heading">All services</h2>
+        
+        <div class="app-grid">
+            
+            <!-- App Item 1: Opera Addons -->
+            <div class="app-item">
+                <div class="icon-squircle">
+                    <div class="logo-ring"></div>
+                    <div class="sub-text-addons">Opera addons</div>
+                </div>
+                <span class="app-label">Opera Addons</span>
+            </div>
+
+            <!-- App Item 2: Opera Forums -->
+            <div class="app-item">
+                <div class="icon-squircle">
+                    <span class="forum-icon-shape">👥</span>
+                </div>
+                <span class="app-label">Opera Forums</span>
+            </div>
+
+            <!-- App Item 3: GameMaker -->
+            <div class="app-item">
+                <div class="icon-squircle">
+                    <div class="gamemaker-diamond"></div>
+                </div>
+                <span class="app-label">GameMaker</span>
+            </div>
+
+            <!-- App Item 4: Opera for Desktop -->
+            <div class="app-item">
+                <div class="icon-squircle">
+                    <div class="logo-ring-thick"></div>
+                </div>
+                <span class="app-label">Opera for Desktop</span>
+            </div>
+
+            <!-- App Item 5: Opera GX -->
+            <div class="app-item">
+                <div class="icon-squircle">
+                    <div class="logo-gx-double"></div>
+                </div>
+                <span class="app-label">Opera GX</span>
+            </div>
+
+        </div>
+    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera Account Menu Accordion</title>
+    <style>
+        /* ==========================================
+           1. ROOT BRANDING STYLES (OPERA DARK VARIANT)
+           ========================================== */
+        body {
+             /* Outer background fill - Deep, rich midnight espresso brown canvas */
+            background: linear-gradient(135deg, #130e0c 0%, #1e1512 50%, #281c18 100%);
+            color: #f7f4ee; /* Soft cream white text for readable contrast without glare */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .menu-container {
+            width: 100%;
+            max-width: 480px; /* Aligns container width perfectly to dashboard panels */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ==========================================
+           2. ACCORDION ROW STRUCTURAL SHAPES
+           ========================================== */
+        .accordion-wrapper {
+            margin-bottom: 12px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #332722; /* Fine dark roast structural outline */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .accordion-header {
+            background-color: #1a1311; /* Deep espresso box base layer fill */
+            padding: 20px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .accordion-header:hover {
+            background-color: #261c19;
+        }
+
+        .title-side {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Distinct warm cream sidebar indicators with a soft aura glow */
+        .neon-strip {
+            width: 4px;
+            height: 18px;
+            background-color: #ebdcb9; /* Warm, rich cream accent glow */
+            border-radius: 2px;
+            margin-right: 12px;
+            box-shadow: 0 0 8px rgba(235, 220, 185, 0.4);
+        }
+
+        .title-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #bfaea3; /* Muted smoked taupe title shade */
+            letter-spacing: -0.1px;
+            transition: color 0.2s;
+        }
+
+        /* Active toggle header state colors */
+        .accordion-wrapper.active .title-text {
+            color: #ebdcb9; /* Glows soft cream when active */
+        }
+
+        /* Thin fine plus control styling */
+        .plus-toggle {
+            color: #948275; /* Smoked taupe toggle icon */
+            font-size: 24px;
+            line-height: 1;
+            font-weight: 300;
+            transition: transform 0.2s ease, color 0.2s;
+        }
+
+        .accordion-header:hover .plus-toggle {
+            color: #ebdcb9;
+        }
+
+        .accordion-wrapper.active .plus-toggle {
+            transform: rotate(45deg); /* Rotates plus sign into a close cross */
+            color: #ebdcb9;
+        }
+
+        /* Hidden Content Dropdown Box */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            background-color: #241a17; /* Matte smoked taupe deep interior container */
+            transition: max-height 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            box-sizing: border-box;
+        }
+
+        .inner-padding {
+            padding: 18px 16px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #ebdcb9; /* Clean text contrast string */
+            opacity: 0.85;
+        }
+
+        /* ==========================================
+           3. PRIMARY BOTTOM PILL BUTTON ACTION
+           ========================================== */
+        .footer-action-area {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .btn-signout {
+            background: linear-gradient(135deg, #42322c 0%, #2b201c 100%); /* Smoked taupe action button */
+            color: #ebdcb9; /* Cream text */
+            border: 1px solid rgba(235, 220, 185, 0.2);
+            padding: 12px 36px;
+            border-radius: 24px; /* Perfectly round boundary pill shape */
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .btn-signout:hover {
+            border-color: #ebdcb9;
+            background: linear-gradient(135deg, #ebdcb9 0%, #c2b191 100%);
+            color: #1a1311; /* Deep espresso contrast text on hover */
+            box-shadow: 0 6px 16px rgba(235, 220, 185, 0.2);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu-container">
+        
+        <!-- Accordion Item 1: About Me Page Links to another file -->
+<div class="accordion-wrapper">
+    <!-- Changed div to anchor link 'a' and added target file href -->
+    <a href="cess02.html" class="accordion-header-link" style="text-decoration: none;">
+        <div class="title-side">
+            <div class="neon-strip"></div>
+            <span class="title-text">About Me Page</span>
+        </div>
+        <span class="plus-toggle">→</span> <!-- Swapped plus icon for a directional link arrow -->
+    </a>
+</div>
+        <!-- Accordion Item 2: Educational Background and Contact Page -->
+<div class="accordion-wrapper">
+    <a href="cess03.html" class="accordion-header-link" style="text-decoration: none;">
+        <div class="title-side">
+            <div class="neon-strip"></div>
+            <span class="title-text">Educational Background and Contact Page</span>
+        </div>
+        <span class="plus-toggle">→</span>
+    </a>
+</div>
+      <!--  Accordion Item 3: Resume/CV Page -->
+<div class="accordion-wrapper">
+    <!-- Changed div wrapper to an anchor link pointing to your target resume file -->
+    <a href="cess04.html" class="accordion-header-link" style="text-decoration: none;">
+        <div class="title-side">
+            <div class="neon-strip"></div>
+            <span class="title-text">Resume/CV Page</span>
+        </div>
+        <span class="plus-toggle">→</span>
+    </a>
+</div>
+
+<!--  Accordion Item 4: Office Administration Promotion Page -->
+<div class="accordion-wrapper">
+    <!-- Changed div wrapper to an anchor link pointing to your target promotion file -->
+    <a href="cess05.html" class="accordion-header-link" style="text-decoration: none;">
+        <div class="title-side">
+            <div class="neon-strip"></div>
+            <span class="title-text">Office Administration Promotion Page</span>
+        </div>
+        <span class="plus-toggle">→</span>
+    </a>
+</div>
+  
+        <!--  Accordion Item 5: Photo Gallery -->
+<div class="accordion-wrapper">
+    <!-- Changed header into an anchor link pointing directly to your target gallery file -->
+    <a href="cess06.html" class="accordion-header-link" style="text-decoration: none;">
+        <div class="title-side">
+            <div class="neon-strip"></div>
+            <span class="title-text">Photo Gallery</span>
+        </div>
+        <span class="plus-toggle">→</span>
+    </a>
+</div>
+
+        <!-- BOTTOM BUTTON BLOCK -->
+        <div class="footer-action-area">
+            <button class="btn-signout" onclick="alert('Navigating back to main dashboard...')">Sign out</button>
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+       4. INTERACTIVE ACCORDION LOGIC SCRIPT
+       ========================================== -->
+    <script>
+        function toggleAccordion(headerElement) {
+            const wrapper = headerElement.parentElement;
+            const content = wrapper.querySelector('.accordion-content');
+            
+            // Check if item is already active
+            const isActive = wrapper.classList.contains('active');
+            
+            // Optional: Close all other open accordion windows first (Clean multi-page feeling)
+            document.querySelectorAll('.accordion-wrapper').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('.accordion-content').style.maxHeight = null;
+            });
+
+            // Toggle selected element status
+            if (!isActive) {
+                wrapper.classList.add('active');
+                // Set max-height programmatically based on interior rendering calculations
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                wrapper.classList.remove('active');
+                content.style.maxHeight = null;
+            }
+        }
+    </script>

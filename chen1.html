@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera Welcome Header</title>
+    <style>
+        /* ==========================================
+           CORE STYLING DEFINITIONS (OPERA DARK THEME)
+           ========================================== */
+        body {
+            background-color: #0b0e14;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Top Navigation Header Bar */
+        .opera-nav {
+            background-color: #1a1f2c;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            border-bottom: 1px solid #232a3b;
+        }
+
+        .left-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Close / Cross Icon Button */
+        .close-btn {
+            background: none;
+            border: none;
+            color: #8a90a4;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Branded Opera Logo & Text Header */
+        .brand-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .opera-logo-circle {
+            width: 24px;
+            height: 24px;
+            background-color: #ff1b2e; /* Opera Red */
+            border-radius: 50%;
+            position: relative;
+        }
+
+        /* Creates the distinct Opera 'O' cutout inner ring shape */
+        .opera-logo-circle::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 6px;
+            width: 12px;
+            height: 18px;
+            background-color: #1a1f2c;
+            border-radius: 50%;
+        }
+
+        .brand-text {
+            font-size: 19px;
+            font-weight: 400;
+            color: #ffffff;
+            letter-spacing: -0.3px;
+        }
+
+        /* Top Right Sign Out Pill Button */
+        .btn-signout-top {
+            background-color: transparent;
+            color: #8a90a4;
+            border: 1px solid #3d465c;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Welcome Card Canvas Container */
+        .main-content {
+            padding: 24px 16px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .welcome-card {
+            background-color: #121620;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        /* Purple Badge Header Node */
+        .home-badge {
+            background-color: #3f1ff3;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .badge-icon {
+            font-size: 14px;
+        }
+
+        /* Header Welcome Text */
+        .welcome-card h1 {
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin: 0 0 12px 0;
+            letter-spacing: -0.2px;
+        }
+
+        /* Inner Content Descriptions Subtitle */
+        .welcome-card p {
+            color: #a1a7b7;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <nav class="opera-nav">
+        <div class="left-controls">
+            <button class="close-btn">&times;</button>
+            <div class="brand-wrapper">
+                <div class="opera-logo-circle"></div>
+                <span class="brand-text">Opera</span>
+            </div>
+        </div>
+        <button class="btn-signout-top">Sign out</button>
+    </nav>
+
+    <!-- WELCOME DISPLAY CARD -->
+    <main class="main-content">
+        <div class="welcome-card">
+            <div class="home-badge">
+                <span class="badge-icon">👤</span> Home
+            </div>
+            <h1>Welcome Rashchen Joy<br>Galono!</h1>
+            <p>Adjust settings, access Opera services and customize your Opera Account</p>
+        </div>
+    </main>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera Popular Services</title>
+    <style>
+        /* ==========================================
+           1. ROOT THEME & LAYOUT SETUP
+           ========================================== */
+        body {
+            background-color: #0b0e14; /* Outer dark canvas */
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .services-container {
+            width: 100%;
+            max-width: 480px; /* Standard panel display bounds */
+            background-color: #121620; /* Card container layer background */
+            padding: 20px;
+            border-radius: 12px;
+            box-sizing: border-box;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+            letter-spacing: -0.2px;
+        }
+
+        /* ==========================================
+           2. POPULAR SERVICE CARD OBJECTS
+           ========================================== */
+        .services-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .service-card {
+            background-color: #1a1f2c; /* Inner card shade */
+            border-radius: 24px;
+            padding: 32px 24px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* App Mock Logos Inner Shapes */
+        .app-logo-box {
+            width: 56px;
+            height: 56px;
+            background-color: #121620;
+            border-radius: 12px;
+            margin: 0 auto 16px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-o-red {
+            width: 18px;
+            height: 18px;
+            border: 3px solid #ff1b2e;
+            border-radius: 50%;
+            box-sizing: border-box;
+        }
+
+        .logo-text-sub {
+            font-size: 8px;
+            color: #8a90a4;
+            margin-top: 4px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .logo-gx-text {
+            color: #ff0055;
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .logo-text-games {
+            font-size: 7px;
+            color: #ffffff;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .logo-text-sync {
+            font-size: 7px;
+            color: #ff1b2e;
+            font-weight: 600;
+        }
+
+        /* Card Content Elements */
+        .service-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            letter-spacing: -0.1px;
+        }
+
+        .service-card p {
+            color: #a1a7b7;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 0 0 20px 0;
+        }
+
+        /* Pill Buttons Layout */
+        .btn-action {
+            background-color: #4c2ff3; /* Radiant purple-blue shade */
+            color: #ffffff;
+            border: none;
+            padding: 10px 36px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-block;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-action:hover {
+            background-color: #5d3eff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="services-container">
+        <h2 class="section-title">Popular services</h2>
+        
+        <div class="services-stack">
+            
+            <!-- Card 1: Opera Cashback -->
+            <div class="service-card">
+                <div class="app-logo-box">
+                    <div class="logo-o-red"></div>
+                    <div class="logo-text-sub">Cashback</div>
+                </div>
+                <h3>Opera Cashback</h3>
+                <p>Get money back at your favorite shops with a seamless shopping experience</p>
+                <button class="btn-action">Join in</button>
+            </div>
+
+            <!-- Card 2: GX Games -->
+            <div class="service-card">
+                <div class="app-logo-box">
+                    <div class="logo-gx-text">GX</div>
+                    <div class="logo-text-games">GAMES</div>
+                </div>
+                <h3>GX Games</h3>
+                <p>Discover new games, compete for weekly prizes and share your experience with friends</p>
+                <button class="btn-action">Join in</button>
+            </div>
+
+            <!-- Card 3: Opera Sync -->
+            <div class="service-card">
+                <div class="app-logo-box">
+                    <div class="logo-o-red" style="width:14px; height:14px; border-width:2.5px;"></div>
+                    <div class="logo-text-sync">Opera <span style="color:#ffffff;">sync</span></div>
+                </div>
+                <h3>Opera Sync</h3>
+                <p>Synchronize your choice of browser data across multiple devices</p>
+                <button class="btn-action">Show me</button>
+            </div>
+
+        </div>
+    </div>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera All Services Layout</title>
+    <style>
+        /* ==========================================
+           1. PANEL CONTAINER BASE STYLING
+           ========================================== */
+        body {
+            background-color: #0b0e14; /* Outer body shadow color */
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .services-container {
+            width: 100%;
+            max-width: 480px; /* Scaled viewport wrapper boundary */
+            background-color: #121620; /* Dark background panel block */
+            padding: 24px;
+            border-radius: 12px;
+            box-sizing: border-box;
+        }
+
+        .section-heading {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 24px 0;
+            letter-spacing: -0.2px;
+        }
+
+        /* ==========================================
+           2. APP DRAWER FLEX GRID SYSTEM
+           ========================================== */
+        .app-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 12px; /* Rows and columns separation spacing */
+        }
+
+        .app-item {
+            width: calc(33.33% - 8px); /* Forces perfectly distribution across 3 items per row */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        /* App Icon Base Squircle Shape Layouts */
+        .icon-squircle {
+            width: 64px;
+            height: 64px;
+            background-color: #1a1f2c; /* Inner card shade background color */
+            border-radius: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+
+        .app-item:hover .icon-squircle {
+            background-color: #232a3b;
+        }
+
+        /* App Item Title Text Labels */
+        .app-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #ffffff;
+            line-height: 1.3;
+            max-width: 84px;
+        }
+
+        /* ==========================================
+           3. CSS ICON MARKUP SCHEMATICS
+           ========================================== */
+        .logo-ring {
+            width: 22px;
+            height: 22px;
+            border: 3.5px solid #ff1b2e; /* Opera Red */
+            border-radius: 50%;
+            box-sizing: border-box;
+        }
+
+        .sub-text-addons {
+            font-size: 6px;
+            color: #ff3b30;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .forum-icon-shape {
+            font-size: 22px;
+            color: #ffffff;
+            line-height: 1;
+        }
+
+        .gamemaker-diamond {
+            width: 20px;
+            height: 20px;
+            background-color: #ffffff;
+            transform: rotate(45deg);
+            position: relative;
+        }
+        /* Cuts out the inner shape for GameMaker logo */
+        .gamemaker-diamond::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 10px;
+            height: 10px;
+            background-color: #1a1f2c;
+        }
+        .app-item:hover .gamemaker-diamond::after {
+            background-color: #232a3b;
+        }
+
+        .logo-ring-thick {
+            width: 26px;
+            height: 26px;
+            border: 5px solid #ff1b2e;
+            border-radius: 50%;
+            box-sizing: border-box;
+        }
+
+        .logo-gx-double {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #ff1b2e;
+            border-radius: 50%;
+            box-sizing: border-box;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-gx-double::after {
+            content: '';
+            width: 14px;
+            height: 14px;
+            border: 1.5px solid #ff1b2e;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="services-container">
+        <h2 class="section-heading">All services</h2>
+        
+        <div class="app-grid">
+            
+            <!-- App Item 1: Opera Addons -->
+            <div class="app-item">
+                <div class="icon-squircle">
+                    <div class="logo-ring"></div>
+                    <div class="sub-text-addons">Opera addons</div>
+                </div>
+                <span class="app-label">Opera Addons</span>
+            </div>
+
+            <!-- App Item 2: Opera Forums -->
+            <div class="app-item">
+                <div class="icon-squircle">
+                    <span class="forum-icon-shape">👥</span>
+                </div>
+                <span class="app-label">Opera Forums</span>
+            </div>
+
+            <!-- App Item 3: GameMaker -->
+            <div class="app-item">
+                <div class="icon-squircle">
+                    <div class="gamemaker-diamond"></div>
+                </div>
+                <span class="app-label">GameMaker</span>
+            </div>
+
+            <!-- App Item 4: Opera for Desktop -->
+            <div class="app-item">
+                <div class="icon-squircle">
+                    <div class="logo-ring-thick"></div>
+                </div>
+                <span class="app-label">Opera for Desktop</span>
+            </div>
+
+            <!-- App Item 5: Opera GX -->
+            <div class="app-item">
+                <div class="icon-squircle">
+                    <div class="logo-gx-double"></div>
+                </div>
+                <span class="app-label">Opera GX</span>
+            </div>
+
+        </div>
+    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera Account Menu Accordion</title>
+    <style>
+        /* ==========================================
+           1. ROOT BRANDING STYLES (OPERA DARK VARIANT)
+           ========================================== */
+        body {
+            background-color: #0b0e14; /* Outer dashboard space color */
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .menu-container {
+            width: 100%;
+            max-width: 480px; /* Aligns container width perfectly to dashboard panels */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ==========================================
+           2. ACCORDION ROW STRUCTURAL SHAPES
+           ========================================== */
+        .accordion-wrapper {
+            margin-bottom: 12px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background-color: #121620; /* Dark inner box base layer fill */
+            padding: 20px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .accordion-header:hover {
+            background-color: #171d2b;
+        }
+
+        .title-side {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Distinct neon sidebar indicators matching image dimensions exactly */
+        .neon-strip {
+            width: 4px;
+            height: 18px;
+            background-color: #3f1ff3; /* Deep electric blue/purple accent glow */
+            border-radius: 2px;
+            margin-right: 12px;
+        }
+
+        .title-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #a1a7b7; /* Muted sleek gray title shade */
+            letter-spacing: -0.1px;
+            transition: color 0.2s;
+        }
+
+        /* Active toggle header state colors */
+        .accordion-wrapper.active .title-text {
+            color: #ffffff;
+        }
+
+        /* Thin fine plus control styling */
+        .plus-toggle {
+            color: #656b7c;
+            font-size: 24px;
+            line-height: 1;
+            font-weight: 300;
+            transition: transform 0.2s ease, color 0.2s;
+        }
+
+        .accordion-wrapper.active .plus-toggle {
+            transform: rotate(45deg); /* Rotates plus sign into a close cross */
+            color: #ffffff;
+        }
+
+        /* Hidden Content Dropdown Box */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            background-color: #1a1f2c; /* Slightly lighter shade for deep interior view */
+            transition: max-height 0.2s ease-out, padding 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .inner-padding {
+            padding: 16px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #bcbfc9;
+        }
+
+        /* ==========================================
+           3. PRIMARY BOTTOM PILL BUTTON ACTION
+           ========================================== */
+        .footer-action-area {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .btn-signout {
+            background-color: #3f1ff3; /* Vibrant Opera action color block */
+            color: #ffffff;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 24px; /* Perfectly round boundary pill shape */
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-block;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-signout:hover {
+            background-color: #5d3eff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu-container">
+        
+        <!-- Accordion Item 1: About Me Page Links to another file -->
+<div class="accordion-wrapper">
+    <!-- Changed div to anchor link 'a' and added target file href -->
+    <a href="chen2.html" class="accordion-header-link" style="text-decoration: none;">
+        <div class="title-side">
+            <div class="neon-strip"></div>
+            <span class="title-text">About Me Page</span>
+        </div>
+        <span class="plus-toggle">→</span> <!-- Swapped plus icon for a directional link arrow -->
+    </a>
+</div>
+        <!-- Accordion Item 2: Educational Background and Contact Page -->
+<div class="accordion-wrapper">
+    <a href="chen3.html" class="accordion-header-link" style="text-decoration: none;">
+        <div class="title-side">
+            <div class="neon-strip"></div>
+            <span class="title-text">Educational Background and Contact Page</span>
+        </div>
+        <span class="plus-toggle">→</span>
+    </a>
+</div>
+      <!--  Accordion Item 3: Resume/CV Page -->
+<div class="accordion-wrapper">
+    <!-- Changed div wrapper to an anchor link pointing to your target resume file -->
+    <a href="chen4.html" class="accordion-header-link" style="text-decoration: none;">
+        <div class="title-side">
+            <div class="neon-strip"></div>
+            <span class="title-text">Resume/CV Page</span>
+        </div>
+        <span class="plus-toggle">→</span>
+    </a>
+</div>
+
+<!--  Accordion Item 4: Office Administration Promotion Page -->
+<div class="accordion-wrapper">
+    <!-- Changed div wrapper to an anchor link pointing to your target promotion file -->
+    <a href="chen5.html" class="accordion-header-link" style="text-decoration: none;">
+        <div class="title-side">
+            <div class="neon-strip"></div>
+            <span class="title-text">Office Administration Promotion Page</span>
+        </div>
+        <span class="plus-toggle">→</span>
+    </a>
+</div>
+  
+        <!--  Accordion Item 5: Photo Gallery -->
+<div class="accordion-wrapper">
+    <!-- Changed header into an anchor link pointing directly to your target gallery file -->
+    <a href="chen6.html" class="accordion-header-link" style="text-decoration: none;">
+        <div class="title-side">
+            <div class="neon-strip"></div>
+            <span class="title-text">Photo Gallery</span>
+        </div>
+        <span class="plus-toggle">→</span>
+    </a>
+</div>
+
+        <!-- BOTTOM BUTTON BLOCK -->
+        <div class="footer-action-area">
+            <button class="btn-signout" onclick="alert('Navigating back to main dashboard...')">Sign out</button>
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+       4. INTERACTIVE ACCORDION LOGIC SCRIPT
+       ========================================== -->
+    <script>
+        function toggleAccordion(headerElement) {
+            const wrapper = headerElement.parentElement;
+            const content = wrapper.querySelector('.accordion-content');
+            
+            // Check if item is already active
+            const isActive = wrapper.classList.contains('active');
+            
+            // Optional: Close all other open accordion windows first (Clean multi-page feeling)
+            document.querySelectorAll('.accordion-wrapper').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('.accordion-content').style.maxHeight = null;
+            });
+
+            // Toggle selected element status
+            if (!isActive) {
+                wrapper.classList.add('active');
+                // Set max-height programmatically based on interior rendering calculations
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                wrapper.classList.remove('active');
+                content.style.maxHeight = null;
+            }
+        }
+    </script>

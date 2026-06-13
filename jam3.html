@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera Account - Education & Contact</title>
+    <style>
+        /* ==========================================
+           1. CONTAINER CORE CONFIGURATIONS
+           ========================================== */
+        body {
+            /* Outer screen body fill - Midnight deep cosmic blue */
+            background-color: #040814; 
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 480px; /* Standard scaled interface width */
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Closed Accordion Row Placeholder Style */
+        .accordion-closed {
+            background-color: #0b132b; /* Deep oceanic blue canvas backdrop */
+            border-radius: 8px;
+            padding: 20px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #1c2541;
+            cursor: pointer;
+        }
+
+        .title-side {
+            display: flex;
+            align-items: center;
+        }
+
+        .neon-strip {
+            width: 4px;
+            height: 18px;
+            background-color: #00b4d8; /* Energetic Neon Light Blue Strip */
+            border-radius: 2px;
+            margin-right: 12px;
+            box-shadow: 0 0 10px rgba(0, 180, 216, 0.6);
+        }
+
+        .closed-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #90e0ef; /* Icy light blue text selection */
+        }
+
+        .plus-icon {
+            color: #00b4d8;
+            font-size: 24px;
+            font-weight: 300;
+        }
+
+        /* ==========================================
+           2. EXPANDED ACCOUNT MATRIX BLOCK
+           ========================================== */
+        .expanded-panel {
+            background-color: #0b132b; /* Matching premium deep-sea blue shell */
+            border-radius: 8px;
+            padding: 20px 16px 24px 16px;
+            box-sizing: border-box;
+            border: 1px solid #1c2541;
+        }
+
+        .panel-header-badge {
+            background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%); /* Vivid light-to-mid blue gradient */
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.25);
+        }
+
+        .panel-subtitle {
+            color: #5c677d; /* Soft dark-pastel blue subtext */
+            font-size: 12px;
+            margin: 0 0 16px 0;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #1c2541; /* Fine underlying separator line */
+        }
+
+        .section-layer-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 20px 0 14px 0;
+            letter-spacing: -0.1px;
+        }
+
+        /* ==========================================
+           3. HISTORICAL TIMELINE ITEMS LAYOUTS
+           ========================================== */
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #1c2541;
+            margin-bottom: 14px;
+        }
+
+        .timeline-main-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        /* Small structural app box mockups */
+        .academic-mini-box {
+            width: 28px;
+            height: 28px;
+            background-color: #1c2541; /* Deep navy inner block */
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #2e3b5e;
+            font-size: 14px;
+        }
+
+        .school-level-label {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .academic-meta-details {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding-left: 40px;
+        }
+
+        .meta-school-name {
+            font-size: 13px;
+            color: #90e0ef; /* Clear ice-blue copy color */
+            font-weight: 500;
+        }
+
+        .meta-years-range {
+            font-size: 12px;
+            color: #5c677d;
+        }
+
+        /* ==========================================
+           4. DATA FORMS & CONTACT CONFIGURATIONS
+           ========================================== */
+        .portfolio-contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .portfolio-contact-form input, 
+        .portfolio-contact-form textarea {
+            width: 100%;
+            background-color: #1c2541;
+            border: 1px solid #2e3b5e;
+            color: #ffffff;
+            padding: 12px;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 13px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .portfolio-contact-form input:focus, 
+        .portfolio-contact-form textarea:focus {
+            outline: none;
+            border-color: #00b4d8;
+            box-shadow: 0 0 8px rgba(0, 180, 216, 0.3);
+        }
+
+        .portfolio-contact-form textarea {
+            resize: none;
+        }
+
+        /* Outline Buttons */
+        .btn-action-outline {
+            background: transparent;
+            color: #90e0ef;
+            border: 1px solid #2e3b5e;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-action-outline:hover {
+            border-color: #00b4d8;
+            background-color: #1c2541;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.2);
+        }
+
+        .social-link-pill {
+            color: #00b4d8; /* Neon blue link anchor text */
+            text-decoration: none;
+            margin-right: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .social-link-pill:hover {
+            color: #caf0f8; /* Light glacier accent on hover */
+            text-decoration: underline;
+        }
+        </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Top Placeholder Row: Home -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Home</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- Top Placeholder Row: Personal Info -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Personal info</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- ACTIVE VIEW: Expanded Educational Background & Contact Section -->
+        <div class="expanded-panel">
+            <div class="panel-header-badge">
+                <span style="font-size:12px; margin-right:4px;">🎓</span> Education & Contact
+            </div>
+            <p class="panel-subtitle">Manage history profiles and communication lines</p>
+
+            <!-- PART 1: EDUCATIONAL BACKGROUND -->
+            <h3 class="section-layer-title">Academic History</h3>
+
+            <!-- Row 1: College -->
+            <div class="timeline-item">
+                <div>
+                    <div class="timeline-main-row">
+                        <div class="academic-mini-box">🏛️</div>
+                        <span class="school-level-label">College</span>
+                    </div>
+                    <div class="academic-meta-details">
+                        <span class="meta-school-name">University of Antique</span>
+                        <span class="meta-years-range">2024 - Present</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: High School -->
+            <div class="timeline-item">
+                <div>
+                    <div class="timeline-main-row">
+                        <div class="academic-mini-box">🏫</div>
+                        <span class="school-level-label">High School</span>
+                    </div>
+                    <div class="academic-meta-details">
+                        <span class="meta-school-name">Liriio M. Escano National High School</span>
+                        <span class="meta-years-range">2021 - 2023</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 3: Elementary School -->
+            <div class="timeline-item">
+                <div>
+                    <div class="timeline-main-row">
+                        <div class="academic-mini-box">✏️</div>
+                        <span class="school-level-label">Elementary School</span>
+                    </div>
+                    <div class="academic-meta-details">
+                        <span class="meta-school-name">Carit-an, Central Elementary School</span>
+                        <span class="meta-years-range">2010 - 2017</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 4: Awards and Achievements Requirement -->
+            <h3 class="section-layer-title">Awards & Achievements</h3>
+            <div class="timeline-item">
+                <div>
+                    <div class="timeline-main-row">
+                        <div class="academic-mini-box">⭐</div>
+                        <span class="school-level-label">Honors & Placements</span>
+                    </div>
+                    <div class="academic-meta-details">
+                        <span class="meta-school-name">Dean's List placement academic honoree</span>
+                        <span class="meta-years-range">First Semester validation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART 2: CONTACT INFORMATION -->
+            <h3 class="section-layer-title">Contact Parameters</h3>
+            
+            <div style="padding-left: 12px; margin-bottom: 20px;">
+                <div style="font-size: 13px; margin-bottom: 8px;">

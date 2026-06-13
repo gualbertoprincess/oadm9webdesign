@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera Portfolio - About Me</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ==========================================
+           1. CORE DESIGN CONFIGURATIONS & THEME
+           ========================================== */
+        body {
+            /* Rich, deep velvet burgundy wine gradient background */
+            background: linear-gradient(135deg, #1c050c 0%, #2d0b16 50%, #421222 100%);
+            color: #fdf8f5; /* Crisp, champagne-tinted white for core text readability */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            margin: 0;
+            padding: 40px 16px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            letter-spacing: -0.1px;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 460px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Aesthetic Frosted Glass / Luxury Burgundy Accordion */
+        .accordion-closed {
+            background: rgba(231, 188, 174, 0.02); /* Soft rose gold tint */
+            border: 1px solid rgba(231, 188, 174, 0.15);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .accordion-closed:hover {
+            border-color: rgba(231, 188, 174, 0.4);
+            background: rgba(231, 188, 174, 0.05);
+            box-shadow: 0 0 20px rgba(231, 188, 174, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .title-side {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Metallic Rose Gold Strip with Subtle Satin Glow */
+        .neon-strip {
+            width: 4px;
+            height: 18px;
+            background: linear-gradient(180deg, #f3d1c4, #b76e79); /* Champagne to Rose Gold */
+            border-radius: 4px;
+            margin-right: 14px;
+            box-shadow: 0 0 10px rgba(183, 110, 121, 0.4);
+        }
+
+        .closed-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ebd1c5; /* Soft, dreamy metallic champagne gold */
+            letter-spacing: 0.3px;
+        }
+
+        .plus-icon {
+            color: #b76e79; /* Classic Rose Gold */
+            font-size: 22px;
+            font-weight: 300;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-closed:hover .plus-icon {
+            transform: rotate(90deg);
+        }
+
+        /* ==========================================
+           2. EXPANDED LUXURY PERSONAL INFO PANEL
+           ========================================== */
+        .expanded-panel {
+            background: linear-gradient(145deg, rgba(45, 11, 22, 0.9) 0%, rgba(28, 5, 12, 0.98) 100%);
+            border: 1px solid rgba(183, 110, 121, 0.25);
+            border-radius: 24px;
+            padding: 28px 24px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 
+                        inset 0 1px 1px rgba(255, 255, 255, 0.05);
+        }
+
+        /* Polished Champagne Gold Gradient Pill Badge */
+        .panel-header-badge {
+            background: linear-gradient(135deg, #ebd1c5 0%, #c5a089 100%);
+            color: #2d0b16; /* Deep contrast burgundy text on champagne badge */
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(235, 209, 197, 0.2);
+        }
+
+        .badge-info-icon {
+            font-size: 11px;
+            border: 1.5px solid #2d0b16;
+            border-radius: 50%;
+            width: 14px;
+            height: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: serif;
+            font-weight: bold;
+        }
+
+        .panel-subtitle {
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 400;
+            margin: 0 0 24px 0;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(231, 188, 174, 0.1);
+            opacity: 0.6;
+        }
+
+        /* Modernized Profile Image Row */
+        .profile-picture-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(231, 188, 174, 0.1);
+            width: 100%;
+        }
+
+        /* Shimmering Rose Gold Ring for Profile Graphic */
+        .profile-avatar-placeholder {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ebd1c5, #b76e79);
+            padding: 2px; /* Creates clean framing ring spacing */
+            box-shadow: 0 0 16px rgba(183, 110, 121, 0.3);
+            flex-shrink: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-avatar-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        /* ==========================================
+           3. DATA RECORDS LAYOUT ROWS
+           ========================================== */
+        .info-row {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(231, 188, 174, 0.1);
+        }
+
+        .info-row.no-border {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .data-text-side {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-width: 72%;
+        }
+
+        .data-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #b76e79; /* Metallic matte rose gold data headers */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .data-value {
+            font-size: 14px;
+            color: #fdf8f5;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .welcome-quote {
+            font-style: italic;
+            color: #f3d1c4; /* Soft champagne text glow */
+            border-left: 2px solid #b76e79;
+            padding-left: 10px;
+        }
+
+        /* Premium Minimalist Satin Rose Gold Action Buttons */
+        .btn-outline {
+            background: transparent;
+            color: #ebd1c5;
+            border: 1px solid rgba(183, 110, 121, 0.4);
+            padding: 8px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            min-width: 80px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: #ebd1c5;
+            background: linear-gradient(135deg, #ebd1c5 0%, #b76e79 100%);
+            color: #2d0b16; /* Swaps text to deep burgundy on hover */
+            box-shadow: 0 4px 15px rgba(183, 110, 121, 0.3);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Top Placeholder Row: Home -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Home</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- ACTIVE EXPANDED VIEW: Aesthetic Cyber-Rose Branded Panel -->
+        <div class="expanded-panel">
+            <div class="panel-header-badge">
+                <span class="badge-info-icon">i</span> Personal info
+            </div>
+            <p class="panel-subtitle">Change your portfolio details</p>
+
+            <!-- Profile Picture Requirement Row -->
+            <div class="profile-picture-container">
+                 <div class="profile-avatar-placeholder" onclick="handlePhotoActions()" style="cursor: pointer;">
+                     <img src="mypicture.jpg" alt="Profile Picture" id="profile-display-img">
+            </div>
+                <input type="file" id="profile-upload-input" accept="image/*" style="display: none;">
+                 </div>
+                 <div class="data-text-side">
+                     <span class="data-label">Profile picture</span>
+                     <span class="data-value" style="font-size: 12px; color: #f43f5e; opacity: 0.8;">JPEG or PNG supported</span>
+                 </div>
+                 <button class="btn-outline" style="margin-left: auto;" onclick="triggerUpload()">Change</button>
+            </div>
+
+            <!-- 1. Welcome Message & Name Row -->
+            <div class="info-row">
+                <div class="data-text-side">
+                    <span class="data-label">Welcome Message & Name</span>
+                    <span class="data-value welcome-quote editable-text" style="font-weight: 500;">"Welcome! Hello from Mrs. Cutie Patotie Princess Gualberto"</span>
+                </div>
+                <button class="btn-outline"onclick="toggleEdit(this)">Edit</button>
+            </div>
+
+                  <!-- 2. Course and Year Row -->
+            <div class="info-row">
+                <div class="data-text-side">
+                    <span class="data-label">Course and Year</span>
+                    <span class="data-value editable-text" style="font-weight: 500;">Bachelor of Science in Office Administration — Year 2</span>
+                </div>
+                <button class="btn-outline" onclick="toggleEdit(this)">Edit</button>
+            </div>
+
+            <!-- 3. Short Introduction Row -->
+            <div class="info-row">
+                <div class="data-text-side">
+                    <span class="data-label">Short introduction</span>
+                    <span class="data-value editable-text" style="opacity: 0.9;">"Hey there, I'm Princesaa! I’m a student who is always curious about the world, especially when it comes to exploring new technology and learning new skills. For me, life is all about personal growth, but it's nothing without the people you share it with. I prioritize family and friendship, and I'm always looking to make great memories with the people around me.".</span>
+                </div>
+                <button class="btn-outline" onclick="toggleEdit(this)">Edit</button>
+            </div>
+
+            <!-- 4. Personal Background Row -->
+            <div class="info-row">
+                <div class="data-text-side">
+                    <span class="data-label">Personal background</span>
+                    <span class="data-value editable-text" style="opacity: 0.9;">Grew up with an inherent curiosity for digital environments and hardware parameters, guiding me toward computational structures.</span>
+                </div>
+                <button class="btn-outline" onclick="toggleEdit(this)">Edit</button>
+            </div>
+
+            <!-- 5. Hobbies and Interests Row -->
+            <div class="info-row">
+                <div class="data-text-side">
+                    <span class="data-label">Hobbies and interests</span>
+                    <span class="data-value editable-text" style="opacity: 0.9;">Reading Wattpad, playing mobile games, watching movies, and love scrolling TikTok and Instagram.</span>
+                </div>
+                <button class="btn-outline" onclick="toggleEdit(this)">Edit</button>
+            </div>
+
+            <!-- 6. Skills and Talents Row -->
+            <div class="info-row">
+                <div class="data-text-side">
+                    <span class="data-label">Skills and talents</span>
+                    <span class="data-value editable-text" style="opacity: 0.9;">Strong communication talents, problem-solving mindset, and singing.</span>
+                </div>
+                <button class="btn-outline" onclick="toggleEdit(this)">Edit</button>
+            </div>
+
+            <!-- 7. Career Goals Row (Final Item inside Personal Info) -->
+            <div class="info-row no-border">
+                <div class="data-text-side">
+                    <span class="data-label">Career goals</span>
+                    <span class="data-value editable-text" style="opacity: 0.9;">Motivated graduate seeking to leverage administrative training and organizational skills to streamline daily office operations and contribute to overall company growth.</span>
+                </div>
+                <button class="btn-outline" onclick="toggleEdit(this)">Edit</button>
+           
+            
+        </div> <!-- End of Active Expanded Personal Info Panel -->
+
+        <!-- Bottom Placeholder Row: Educational Background -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Educational Background</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- Bottom Placeholder Row: Project Highlights & Achievements -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Project Highlights & Achievements</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+    </div> <!-- End of dashboard container -->
+    <!-- Paste this code near the absolute bottom of your file -->
+<script>
+    function toggleEdit(button) {
+    // Find the current row box
+    const row = button.closest('.info-row');
+    // Find the text value element inside this row
+    const textElement = row.querySelector('.editable-text');
+    
+    if (textElement) {
+        if (textElement.getAttribute('contenteditable') === 'true') {
+            // Turn off editing
+            textElement.setAttribute('contenteditable', 'false');
+            textElement.style.border = 'none';
+            textElement.style.outline = 'none';
+            button.innerText = 'Edit';
+        } else {
+            // Turn on editing
+            textElement.setAttribute('contenteditable', 'true');
+            textElement.style.border = '1px dashed #F43F5E'; // Gives a nice neon outline helper box
+            textElement.style.outline = 'none';
+            textElement.focus(); // Places text typing cursor inside immediately
+            button.innerText = 'Save'; // Swaps button text to Save
+        }
+    }
+}
+// 1. When clicking the profile image circle, view the full photo
+function handlePhotoActions() {
+    const imgElement = document.getElementById('profile-display-img');
+    if (imgElement && imgElement.src) {
+        // Opens the current image URL directly in a clean browser tab
+        window.open(imgElement.src, '_blank');
+    }
+}
+
+// 2. Separate function for the Change button to upload photos
+function triggerUpload() {
+    document.getElementById('profile-upload-input').click();
+}
+
+// Listen for file changes when using the Change button
+document.getElementById('profile-upload-input').addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('profile-display-img').src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+
+</body>
+</html>

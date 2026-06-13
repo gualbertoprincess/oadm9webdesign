@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera Account - Education & Contact</title>
+    <style>
+        /* ==========================================
+           1. CONTAINER CORE CONFIGURATIONS
+           ========================================== */
+        body {
+            /* Intense ultra-dark berry magenta canvas background */
+            background-color: #12050d; 
+            /* Soft neon pink-tinted white for maximum text readability */
+            color: #fff0f5; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 480px; /* Standard scaled interface width */
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Closed Accordion Row Placeholder Style */
+        .accordion-closed {
+            /* Subtle bright fuchsia glow backdrop */
+            background-color: rgba(255, 0, 127, 0.04); 
+            border: 1px solid rgba(255, 0, 127, 0.2);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .accordion-closed:hover {
+            background-color: rgba(255, 0, 127, 0.08);
+            border-color: rgba(255, 0, 127, 0.5);
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.25);
+            transform: translateY(-1px);
+        }
+
+        .title-side {
+            display: flex;
+            align-items: center;
+        }
+
+        .neon-strip {
+            width: 4px;
+            height: 18px;
+            /* Radiant tangerine orange to bright fuchsia neon gradient accent */
+            background: linear-gradient(180deg, #ff7a00, #ff007f); 
+            border-radius: 4px;
+            margin-right: 14px;
+            box-shadow: 0 0 10px #ff007f;
+        }
+
+        .closed-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ff85c0; /* Bright bubblegum pink text selection */
+            letter-spacing: 0.3px;
+        }
+
+        .plus-icon {
+            color: #ff7a00; /* Juicy tangerine orange plus icon */
+            opacity: 0.7;
+            font-size: 22px;
+            font-weight: 400;
+            transition: opacity 0.2s, transform 0.3s ease;
+        }
+        
+        .accordion-closed:hover .plus-icon {
+            opacity: 1;
+            transform: rotate(90deg);
+        }
+
+        /* ==========================================
+           2. EXPANDED ACCOUNT MATRIX BLOCK
+           ========================================== */
+        .expanded-panel {
+            /* Deep electric plum-fuchsia container fill */
+            background-color: #210717; 
+            border: 1px solid rgba(255, 0, 127, 0.25);
+            border-radius: 20px;
+            padding: 24px 20px;
+            box-sizing: border-box;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        /* The Main Header Wrapper Box */
+        .panel-header-box {
+            background: linear-gradient(135deg, rgba(255, 0, 127, 0.15), rgba(255, 122, 0, 0.05));
+            border: 1px solid rgba(255, 0, 127, 0.35);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            box-shadow: inset 0 0 15px rgba(255, 0, 127, 0.05);
+        }
+
+        .panel-header-badge {
+            color: #ff007f; /* Electric bright fuchsia badge text */
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .panel-subtitle {
+            color: #ffb3d9; /* Soft bubblegum layout copy */
+            font-size: 12px;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* Styled Container Box for Every Title Element */
+        .cv-title-box {
+            background: rgba(255, 122, 0, 0.1); /* Tangerine orange transparency */
+            border-left: 3px solid #ff7a00; /* Tangerine edge indicator line */
+            border-radius: 4px 8px 8px 4px;
+            padding: 6px 12px;
+            display: inline-block;
+            align-self: flex-start;
+            margin: 20px 0 14px 0;
+        }
+
+        .section-layer-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffaa66; /* Vibrant tangerine contrast label text */
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* ==========================================
+           3. HISTORICAL TIMELINE ITEMS LAYOUTS
+           ========================================== */
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 0, 127, 0.2);
+            margin-bottom: 14px;
+        }
+
+        .timeline-main-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        /* Small tangerine/fuchsia structural box mockups */
+        .academic-mini-box {
+            width: 32px;
+            height: 32px;
+            background-color: rgba(255, 0, 127, 0.06);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 0, 127, 0.2);
+            font-size: 14px;
+        }
+
+        .school-level-label {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .academic-meta-details {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding-left: 44px;
+        }
+
+        .meta-school-name {
+            font-size: 13px;
+            color: #ffe5f2; /* Creamy bubblegum white for readable text */
+            font-weight: 500;
+        }
+
+        .meta-years-range {
+            font-size: 12px;
+            color: #ffb3d9;
+        }
+
+        /* ==========================================
+           4. DATA FORMS & CONTACT CONFIGURATIONS
+           ========================================== */
+        .portfolio-contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .portfolio-contact-form input, 
+        .portfolio-contact-form textarea {
+            width: 100%;
+            background-color: rgba(18, 5, 13, 0.8);
+            border: 1px solid rgba(255, 0, 127, 0.3);
+            color: #ffffff;
+            padding: 14px;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+
+        .portfolio-contact-form input:focus, 
+        .portfolio-contact-form textarea:focus {
+            outline: none;
+            border-color: #ff7a00; /* Shifts focus border to vibrant tangerine orange */
+            background-color: rgba(18, 5, 13, 0.95);
+            box-shadow: 0 0 10px rgba(255, 122, 0, 0.25);
+        }
+
+        .portfolio-contact-form textarea {
+            resize: none;
+        }
+
+        /* Glowing Pop Gradient Action Submission Button */
+        .btn-cv-action {
+            /* High-vibrancy bright fuchsia to tangerine gradient button */
+            background: linear-gradient(135deg, #ff007f, #ff7a00);
+            color: #ffffff;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 8px;
+            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.4);
+            transition: all 0.2s ease;
+        }
+        
+        .btn-cv-action:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(255, 122, 0, 0.6);
+            filter: brightness(1.1);
+        }
+
+        .social-link-wrapper {
+            margin-top: 14px;
+            display: flex;
+            gap: 12px;
+            padding: 0 2px;
+        }
+
+        .social-link-pill {
+            color: #ff85c0; /* Bubblegum pink link color */
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .social-link-pill:hover {
+            color: #ff7a00; /* Shifts to tangerine orange on hover */
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Top Placeholder Row: Home -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Home</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- Top Placeholder Row: Personal Info -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Personal info</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- ACTIVE VIEW: Expanded Educational Background & Contact Section -->
+        <div class="expanded-panel">
+            <div class="panel-header-box">
+                <div class="panel-header-badge">
+                    <span style="font-size:14px;">🎓</span> Education & Contact
+                </div>
+                <p class="panel-subtitle">Manage history profiles and communication lines</p>
+            </div>
+
+            <!-- PART 1: EDUCATIONAL BACKGROUND -->
+            <!-- Aesthetic Title Box 1 -->
+            <div class="cv-title-box">
+                <h3 class="section-layer-title">Academic History</h3>
+            </div>
+
+            <!-- Row 1: College -->
+            <div class="timeline-item">
+                <div>
+                    <div class="timeline-main-row">
+                        <div class="academic-mini-box">🏛️</div>
+                        <span class="school-level-label">College</span>
+                    </div>
+                    <div class="academic-meta-details">
+                        <span class="meta-school-name">University of the Philippines</span>
+                        <span class="meta-years-range">2024 - Present</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: High School -->
+            <div class="timeline-item">
+                <div>
+                    <div class="timeline-main-row">
+                        <div class="academic-mini-box">🏫</div>
+                        <span class="school-level-label">High School</span>
+                    </div>
+                    <div class="academic-meta-details">
+                        <span class="meta-school-name">LMENHS National High School</span>
+                        <span class="meta-years-range">2021 - 2023</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 3: Elementary School -->
+            <div class="timeline-item">
+                <div>
+                    <div class="timeline-main-row">
+                        <div class="academic-mini-box">✏️</div>
+                        <span class="school-level-label">Elementary School</span>
+                    </div>
+                    <div class="academic-meta-details">
+                        <span class="meta-school-name">Igbarawan-Mbasa Elementary School</span>
+                        <span class="meta-years-range">2010 - 2017</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 4: Awards and Achievements Requirement -->
+            <!-- Aesthetic Title Box 2 -->
+            <div class="cv-title-box">
+                <h3 class="section-layer-title">Awards & Achievements</h3>
+            </div>
+            
+            <div class="timeline-item">
+                <div>
+                    <div class="timeline-main-row">
+                        <div class="academic-mini-box">⭐</div>
+                        <span class="school-level-label">Honors & Placements</span>
+                    </div>
+                    <div class="academic-meta-details">
+                        <span class="meta-school-name">Dean's List placement academic honoree</span>
+                        <span class="meta-years-range">First Semester validation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART 2: CONTACT INFORMATION -->
+            <!-- Aesthetic Title Box 3 -->
+            <div class="cv-title-box">
+                <h3 class="section-layer-title">Contact Parameters</h3>
+            </div>
+            
+            <!-- FIXED: Built out the full matching interactive form view and wrapper tags -->
+            <form class="portfolio-contact-form" onsubmit="event.preventDefault();">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email Address" required>
+                <textarea rows="4" placeholder="Your Message..." required></textarea>
+                
+                <button type="submit" class="btn-cv-action">Send Message</button>
+            </form>
+
+            <div class="social-link-wrapper">
+                <a href="#" class="social-link-pill">LinkedIn</a>
+                <a href="#" class="social-link-pill">GitHub</a>
+            </div>
+
+        </div> <!-- Closes expanded-panel -->
+    </div> <!-- Closes dashboard-container -->
+
+</body>
+</html>

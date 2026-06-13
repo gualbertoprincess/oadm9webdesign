@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera Account - Resume / CV Page</title>
+    <style>
+        /* ==========================================
+           1. CONTAINER CORE CONFIGURATIONS
+           ========================================== */
+        body {
+             /* Outer screen body fill - Midnight deep cosmic blue */
+            background-color: #040814; 
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 480px; /* Standard scaled interface width */
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Closed Accordion Row Placeholder Style */
+        .accordion-closed {
+            background-color: #0b132b; /* Deep oceanic blue canvas backdrop */
+            border-radius: 8px;
+            padding: 20px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #1c2541;
+            cursor: pointer;
+        }
+
+        .title-side {
+            display: flex;
+            align-items: center;
+        }
+
+        .neon-strip {
+            width: 4px;
+            height: 18px;
+            background-color: #00b4d8; /* Energetic Neon Light Blue Strip */
+            border-radius: 2px;
+            margin-right: 12px;
+            box-shadow: 0 0 10px rgba(0, 180, 216, 0.6);
+        }
+
+        .closed-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #90e0ef; /* Icy light blue text selection */
+        }
+
+        .plus-icon {
+            color: #00b4d8;
+            font-size: 24px;
+            font-weight: 300;
+        }
+
+        /* ==========================================
+           2. EXPANDED ADDITIONAL CONTENT PANEL
+           ========================================== */
+        .expanded-panel {
+            background-color: #0b132b; /* Matching premium deep-sea blue shell */
+            border-radius: 8px;
+            padding: 20px 16px 24px 16px;
+            box-sizing: border-box;
+            border: 1px solid #1c2541;
+        }
+
+        .panel-header-badge {
+            background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%); /* Vivid light-to-mid blue gradient */
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.25);
+        }
+
+        .panel-subtitle {
+            color: #5c677d; /* Soft dark-pastel blue subtext */
+            font-size: 12px;
+            margin: 0 0 16px 0;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #1c2541; /* Fine underlying separator line */
+        }
+
+        /* ==========================================
+           3. RESUME/CV DATA SECTION LAYOUTS
+           ========================================== */
+        .cv-section-block {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .cv-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+            letter-spacing: -0.1px;
+        }
+
+        .cv-desc {
+            font-size: 13px;
+            color: #90e0ef; /* Crisp, readable Ice-Blue description copy */
+            line-height: 1.5;
+            margin: 0 0 4px 0;
+        }
+
+        /* Skills Pill Container Row */
+        .skills-tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .skill-pill {
+            background-color: #1c2541; /* Deep navy inner content card container shade */
+            border: 1px solid #2e3b5e;
+            color: #caf0f8; /* Pale glacier light blue text */
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .skill-pill:hover {
+            border-color: #00b4d8;
+            background-color: #1a2b54;
+            color: #ffffff;
+        }
+
+        /* Interactive Action Wrapper Button */
+        .btn-cv-action {
+            background-color: transparent;
+            color: #90e0ef;
+            border: 1px solid #2e3b5e;
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 24px;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        /* Fixed, finalized, and matched hover block */
+        .btn-cv-action:hover {
+            border-color: #00b4d8;
+            background-color: #1c2541;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 180, 216, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Placeholder Row 1: Home -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Home</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- Placeholder Row 2: Personal Info -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Personal info</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- ACTIVE EXPANDED VIEW: Resume/CV Section Component -->
+        <div class="expanded-panel">
+            <div class="panel-header-badge">
+                <span style="font-size:12px;">📄</span> Resume / CV Page
+            </div>
+            <p class="panel-subtitle">Additional credentials and professional profile metrics</p>
+
+            <!-- 1. Objective Block -->
+            <div class="cv-section-block">
+                <h3 class="cv-title">Objective</h3>
+                <p class="cv-desc">Grow into a reliable and proactive administrative professional who adds value to the team. Continuously learn and adapt to new office technologies and best practices..</p>
+            </div>
+
+            <!-- 2. Skills Block -->
+            <div class="cv-section-block" style="border-top: 1px solid #1c2232; padding-top: 16px; margin-top: 16px;">
+                <h3 class="cv-title">Skills</h3>
+                <p class="cv-desc">Core technical capabilities compiled across academic coursework:</p>
+                <div class="skills-tag-group">
+                    <button class="btn-outline">Active Listening</button>
+                    <button class="btn-outline">Communication skills</button>
+                    <button class="btn-outline">Public Speaking</button>
+                    <button class="btn-outline">Singing</button>
+                </div>
+            </div>
+
+            <!-- 3. Trainings / Seminars Block -->
+            <div class="cv-section-block" style="border-top: 1px solid #1c2232; padding-top: 16px; margin-top: 16px;">
+                <h3 class="cv-title">Trainings / Seminars</h3>
+                <p class="cv-desc" style="font-weight: 600; color: #ffffff; margin-bottom: 2px;">Web Development Fundamentals </p>
+                <p class="cv-desc" style="font-size: 12px; color: #656b7c; margin-bottom: 10px;">Seminar Gained knowledge of HTML, CSS, and basic web design principles for creating responsive websites..</p>
+                
+                <p class="cv-desc" style="font-weight: 600; color: #ffffff; margin-bottom: 2px;">Career Development and Employability Seminar</p>
+                <p class="cv-desc" style="font-size: 12px; color: #656b7c;">Learned resume writing, interview preparation, and workplace professionalism.</p>
+            </div>
+            
+            <!-- 4. Work Experience Section -->
+            <div class="work-experience-container">
+                <p class="data-value" style="border-top: 1px solid #1c2232; padding-top: 16px; margin-top: 16px;">
+                    <h3 class="cv-title">Work Experience</h3>
+                    Assistant at MSWDO and KALAHI patnongon
+                </p>
+    
+                <div style="margin-top: 15px; text-align: center;">
+            <a href="jamm.pdf" download="Your_Name_Resume.pdf">
+                    <button class="btn-outline" style="margin-left: auto; margin-right: auto; display: inline-block;">
+                        Download Full PDF Resume
+                    </button>
+            </a>
+                </div>
+            </div> <!-- Closes work-experience-container -->
+
+            
+        <!-- Bottom Placeholder Row: Educational Background -->
+<div class="accordion-closed">
+    <div class="title-side">
+        <div class="neon-strip"></div>
+        <span class="closed-text">Educational Background</span>
+    </div>
+</div>
+
+
+    </div>
+
+</body>
+</html>

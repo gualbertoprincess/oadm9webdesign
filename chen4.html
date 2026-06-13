@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera Account - Resume / CV Page</title>
+    <style>
+        /* ==========================================
+           1. CONTAINER CORE CONFIGURATIONS
+           ========================================== */
+        body {
+             /* Outer screen body fill - Deep midnight indigo-purple */
+            background-color: #0b0514;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 480px; /* Standard scaled interface width */
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Closed Accordion Row Placeholder Style */
+        .accordion-closed {
+            background-color: #1a0e29; /* Deep grape container background */
+            border-radius: 8px;
+            padding: 20px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #2a1842;
+            cursor: pointer;
+        }
+
+        .title-side {
+            display: flex;
+            align-items: center;
+        }
+
+        .neon-strip {
+            width: 4px;
+            height: 18px;
+            background-color: #a855f7; /* Vivid Neon Purple Strip */
+            border-radius: 2px;
+            margin-right: 12px;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+        }
+
+        .closed-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #c0aed6; /* Soft violet tinted text */
+        }
+
+        .plus-icon {
+            color: #a855f7;
+            font-size: 24px;
+            font-weight: 300;
+        }
+
+        /* ==========================================
+           2. EXPANDED ADDITIONAL CONTENT PANEL
+           ========================================== */
+        .expanded-panel {
+            background-color: #140a21; /* Ultra-deep plum base */
+            border-radius: 8px;
+            padding: 20px 16px 24px 16px;
+            box-sizing: border-box;
+            border: 1px solid #2a1842;
+        }
+
+        .panel-header-badge {
+            background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%); /* Radiant purple badge */
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+        }
+
+        .panel-subtitle {
+            color: #a491bd;
+            font-size: 12px;
+            margin: 0 0 16px 0;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #24133a; /* Fine underlying separator line */
+        }
+
+        /* ==========================================
+           3. RESUME/CV DATA SECTION LAYOUTS
+           ========================================== */
+        .cv-section-block {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .cv-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+            letter-spacing: -0.1px;
+        }
+
+        .cv-desc {
+            font-size: 13px;
+            color: #c0aed6;
+            line-height: 1.5;
+            margin: 0 0 4px 0;
+        }
+
+        /* Skills Pill Container Row */
+        .skills-tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .skill-pill {
+            background-color: #1e0f30; /* Deep lavender-tinted tag */
+            border: 1px solid #4a287a;
+            color: #e9d5ff; /* Pastel violet text */
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .skill-pill:hover {
+            border-color: #a855f7;
+            background-color: #2b1447;
+            color: #ffffff;
+        }
+
+        /* Interactive Action Wrapper Button */
+        .btn-cv-action {
+            background-color: transparent;
+            color: #e9d5ff;
+            border: 1px solid #58338a;
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 24px;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        /* Fixed and finalized hover state */
+        .btn-cv-action:hover {
+            border-color: #c084fc;
+            background-color: #24133a;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.15);
+        }
+        </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Placeholder Row 1: Home -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Home</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- Placeholder Row 2: Personal Info -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Personal info</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- ACTIVE EXPANDED VIEW: Resume/CV Section Component -->
+        <div class="expanded-panel">
+            <div class="panel-header-badge">
+                <span style="font-size:12px;">📄</span> Resume / CV Page
+            </div>
+            <p class="panel-subtitle">Additional credentials and professional profile metrics</p>
+
+            <!-- 1. Objective Block -->
+            <div class="cv-section-block">
+                <h3 class="cv-title">Objective</h3>
+                <p class="cv-desc">Reliable and enthusiastic individual seeking to gain experience, enhance skills, and contribute positively to organizational goals..</p>
+            </div>
+
+            <!-- 2. Skills Block -->
+            <div class="cv-section-block" style="border-top: 1px solid #1c2232; padding-top: 16px; margin-top: 16px;">
+                <h3 class="cv-title">Skills</h3>
+                <p class="cv-desc">Core technical capabilities compiled across academic coursework:</p>
+                <div class="skills-tag-group">
+                    <button class="btn-outline">Drawing</button>
+                    <button class="btn-outline">Budgeting</button>
+                    <button class="btn-outline">Active listening</button>
+                    <button class="btn-outline">Public speaking</button>
+                </div>
+            </div>
+
+            <!-- 3. Trainings / Seminars Block -->
+            <div class="cv-section-block" style="border-top: 1px solid #1c2232; padding-top: 16px; margin-top: 16px;">
+                <h3 class="cv-title">Trainings / Seminars</h3>
+                <p class="cv-desc" style="font-weight: 600; color: #ffffff; margin-bottom: 2px;">Digital Skills Enhancement Seminar</p>
+                <p class="cv-desc" style="font-size: 12px; color: #656b7c; margin-bottom: 10px;">Attended sessions focused on digital communication, online collaboration, and technology tools.</p>
+                
+                <p class="cv-desc" style="font-weight: 600; color: #ffffff; margin-bottom: 2px;">Computer Literacy Workshop 2025</p>
+                <p class="cv-desc" style="font-size: 12px; color: #656b7c;">Participated in training on basic computer operations, file management, and productivity software.</p>
+            </div>
+            
+            <!-- 4. Work Experience Section -->
+            <div class="work-experience-container">
+                <p class="data-value" style="border-top: 1px solid #1c2232; padding-top: 16px; margin-top: 16px;">
+                    <h3 class="cv-title">Work Experience</h3>
+                    On-the-Job Training (OJT) Trainee 2023 Assisted with administrative tasks, data encoding, document organization, and office operations while developing professional workplace skills..
+                </p>
+    
+                <div style="margin-top: 15px; text-align: center;">
+            <a href="chenay.pdf" download="Your_Name_Resume.pdf"> 
+                 <button class="btn-outline" style="margin-left: auto; margin-right: auto; display: inline-block;">
+                        Download Full PDF Resume
+                    </button>
+            </a> 
+                </div>
+            </div> <!-- Closes work-experience-container -->
+
+            
+        <!-- Bottom Placeholder Row: Educational Background -->
+<div class="accordion-closed">
+    <div class="title-side">
+        <div class="neon-strip"></div>
+        <span class="closed-text">Educational Background</span>
+    </div>
+</div>
+
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opera Account - Office Administration Promotion</title>
+    <style>
+        /* ==========================================
+           1. CONTAINER CORE CONFIGURATIONS
+           ========================================== */
+        body {
+            /* Fixed invalid #maroon syntax - transformed into deep midnight indigo-purple */
+            background-color: #0b0514; 
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 480px; /* Standard scaled interface width */
+            display: flex;
+            flex-direction: column;
+            gap: 20px; /* Enhanced vertical separation rhythm */
+        }
+
+        /* Closed Accordion Row Placeholder Style */
+        .accordion-closed {
+            background-color: #1a0e29; /* Dark grape canvas backplane backdrop */
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #2a1842;
+            cursor: pointer;
+        }
+
+        .title-side {
+            display: flex;
+            align-items: center;
+        }
+
+        .neon-strip {
+            width: 4px;
+            height: 18px;
+            background-color: #a855f7; /* Vivid Neon Purple Strip */
+            border-radius: 2px;
+            margin-right: 12px;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+        }
+
+        .closed-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #c0aed6; /* Soft violet tinted text */
+        }
+
+        .plus-icon {
+            color: #a855f7;
+            font-size: 24px;
+            font-weight: 300;
+        }
+
+        /* ==========================================
+           2. EXPANDED ADDITIONAL CONTENT PANEL
+           ========================================== */
+        .expanded-panel {
+            background-color: #140a21; /* Ultra-deep plum base */
+            border-radius: 8px;
+            padding: 20px 16px 24px 16px;
+            box-sizing: border-box;
+            border: 1px solid #2a1842;
+        }
+
+        .panel-header-badge {
+            background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%); /* Radiant purple badge */
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+        }
+
+        .panel-subtitle {
+            color: #a491bd;
+            font-size: 12px;
+            margin: 0 0 16px 0;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #24133a; /* Fine underlying separator line */
+        }
+
+        /* ==========================================
+           3. CONTENT PROMOTION ITEM SEGMENTS
+           ========================================== */
+        .promo-section-block {
+            padding: 16px 0;
+            border-bottom: 1px solid #24133a;
+        }
+
+        .promo-section-block.no-border {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .promo-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.1px;
+        }
+
+        .promo-desc {
+            font-size: 13px;
+            color: #c0aed6;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Lists layout inside dark containers */
+        .promo-list {
+            margin: 8px 0 0 0;
+            padding-left: 20px;
+            color: #a491bd;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .promo-list li {
+            margin-bottom: 6px;
+        }
+
+        .promo-list strong {
+            color: #ffffff;
+        }
+
+        /* Interactive configuration info link */
+        .promo-action-link {
+            color: #d8b4fe; /* Pastel Orchid Lavender */
+            text-decoration: underline;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        
+        .promo-action-link:hover {
+            color: #a855f7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Placeholder Row 1: Home -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Home</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- Placeholder Row 2: Personal info -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Personal info</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+        <!-- ACTIVE EXPANDED VIEW: Office Administration Promotion Component -->
+        <div class="expanded-panel">
+            <div class="panel-header-badge">
+                <span style="font-size:12px;">📊</span> Office Administration
+            </div>
+            <p class="panel-subtitle">Course overview, core topics, structural importance, and career directions</p>
+
+            <!-- 1. Your Course Block -->
+            <div class="promo-section-block">
+                <h3 class="promo-title">Your Course</h3>
+                <p class="promo-desc"><strong>Bachelor of Science in Office Administration (BSOA)</strong></p>
+                <p class="promo-desc" style="margin-top: 4px; font-size: 12px; color: #656b7c;">A program focused on building knowledge in office systems, business communication, and organizational management.</p>
+            </div>
+
+            <!-- 2. Office Administration Topics Block -->
+            <div class="promo-section-block">
+                <h3 class="promo-title">Office Administration Topics</h3>
+                <p class="promo-desc">Key modules and structural systems explored inside this program layout:</p>
+                <ul class="promo-list">
+                    <li><strong>Administrative management:</strong> Information Management – Handling and securing company records.</li>
+                    <li><strong>Professional Communication:</strong> Developing workplace communication skills.</li>
+                    <li><strong>Office Technology:</strong> Applying digital tools for administrative tasks.</li>
+                    <li><strong>Effective communication in the workplace.</li>
+                </ul>
+            </div>
+
+            <!-- 3. Importance of Office Administration Block -->
+            <div class="promo-section-block">
+                <h3 class="promo-title">Importance of Office Administration</h3>
+                <p class="promo-desc">Office professionals play a vital role in maintaining organization, supporting business operations, and ensuring productivity.</p>
+            </div>
+
+            <!-- 4. Career Opportunities Related to the Course Block (Final Item) -->
+            <div class="promo-section-block no-border">
+                <h3 class="promo-title">Career Opportunities</h3>
+                <p class="promo-desc">BSOA graduates can pursue careers such as:</p>
+                <ul class="promo-list">
+                    <li>Administrative Assistant</li>
+                    <li>Executive Assistant</li>
+                    <li>Office Supervisor</li>
+                    <li>Human Resource Assistant</li>
+                    <li>Customer Service Coordinator</li>
+                </ul>
+                <p class="promo-desc" style="margin-top: 14px; font-size: 12px; color: #656b7c;">Want to explore academic tracking frameworks? <a href="#" class="promo-action-link" onclick="alert('Displaying complete curriculum matrix paths...')">Request official course prospectus documentation</a></p>
+            </div>
+        </div>
+
+        <!-- Placeholder Row 3: Sessions -->
+        <div class="accordion-closed">
+            <div class="title-side">
+                <div class="neon-strip"></div>
+                <span class="closed-text">Sessions</span>
+            </div>
+            <span class="plus-icon">+</span>
+        </div>
+
+    </div>
+
+</body>
+</html>
